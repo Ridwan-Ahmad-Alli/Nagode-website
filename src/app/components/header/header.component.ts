@@ -21,12 +21,12 @@ export class HeaderComponent implements OnInit {
     this.router.navigateByUrl('/affiliates')
   }
 
-  public businessModule(){
+  public businessModel(){
     this.router.navigateByUrl('/business-model')
   }
 
   public businessUnits(){
-    this.router.navigateByUrl('/business-unit')
+    this.router.navigateByUrl('/business-units')
   }
 
   public careers(){
