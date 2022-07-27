@@ -3,10 +3,28 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { HomeComponent } from './components/home/home.component';
+import { HeaderComponent } from './components/header/header.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { ProductsComponent } from './components/products/products.component';
+import { BusinessUnitsModelComponent } from './components/business-units-model/business-units-model.component';
+import { AffiliatesComponent } from './components/affiliates/affiliates.component';
+import { CareersComponent } from './components/careers/careers.component';
+import { ContactsComponent } from './components/contacts/contacts.component';
+import { BlogComponent } from './components/blog/blog.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    HomeComponent,
+    HeaderComponent,
+    FooterComponent,
+    ProductsComponent,
+    BusinessUnitsModelComponent,
+    AffiliatesComponent,
+    CareersComponent,
+    ContactsComponent,
+    BlogComponent
   ],
   imports: [
     BrowserModule,
