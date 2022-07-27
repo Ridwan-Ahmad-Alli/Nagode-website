@@ -12,6 +12,8 @@ import { AffiliatesComponent } from './components/affiliates/affiliates.componen
 import { CareersComponent } from './components/careers/careers.component';
 import { ContactsComponent } from './components/contacts/contacts.component';
 import { BlogComponent } from './components/blog/blog.component';
+import { BusinessModelComponent } from './components/business-model/business-model.component';
+import { SuppliersComponent } from './components/suppliers/suppliers.component';
 
 @NgModule({
   declarations: [
@@ -24,7 +26,9 @@ import { BlogComponent } from './components/blog/blog.component';
     AffiliatesComponent,
     CareersComponent,
     ContactsComponent,
-    BlogComponent
+    BlogComponent,
+    BusinessModelComponent,
+    SuppliersComponent
   ],
   imports: [
     BrowserModule,
