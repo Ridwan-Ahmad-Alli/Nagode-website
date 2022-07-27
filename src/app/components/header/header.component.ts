@@ -18,7 +18,7 @@ export class HeaderComponent implements OnInit {
   }
 
   public affiliates(){
-    this.router.navigateByUrl('/affiliate')
+    this.router.navigateByUrl('/affiliates')
   }
 
   public businessModule(){
@@ -42,7 +42,7 @@ export class HeaderComponent implements OnInit {
   }
 
   public suppliers(){
-    this.router.navigateByUrl('/suppliers')
+    this.router.navigateByUrl('/supliers')
   }
 
   public blog(){
