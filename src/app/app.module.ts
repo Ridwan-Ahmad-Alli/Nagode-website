@@ -15,6 +15,7 @@ import { BlogComponent } from './components/blog/blog.component';
 import { BusinessModelComponent } from './components/business-model/business-model.component';
 import { SuppliersComponent } from './components/suppliers/suppliers.component';
 import { WhoWeAreModule } from './who-we-are/who-we-are.module';
+import { SectionHeaderComponent } from './components/section-header/section-header.component';
 
 @NgModule({
   declarations: [
@@ -29,7 +30,8 @@ import { WhoWeAreModule } from './who-we-are/who-we-are.module';
     ContactsComponent,
     BlogComponent,
     BusinessModelComponent,
-    SuppliersComponent
+    SuppliersComponent,
+    SectionHeaderComponent
   ],
   imports: [
     BrowserModule,

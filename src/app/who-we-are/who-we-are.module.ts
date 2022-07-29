@@ -11,6 +11,8 @@ import { CooperateSocialResponsibitiesComponent } from './components/cooperate-s
 import { AfriglobalGroupComponent } from './components/afriglobal-group/afriglobal-group.component';
 import { WhoWeAreComponent } from './who-we-are.component';
 import { RouterModule } from '@angular/router';
+import { AppRoutingModule } from '../app-routing.module';
+import { OverviewHeaderComponent } from './components/overview-header/overview-header.component';
 
 
 
@@ -25,11 +27,14 @@ import { RouterModule } from '@angular/router';
     RecognitionAwardsComponent,
     CooperateSocialResponsibitiesComponent,
     AfriglobalGroupComponent,
-    WhoWeAreComponent
+    WhoWeAreComponent,
+    OverviewHeaderComponent
   ],
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    AppRoutingModule   
+
   ]
 })
 export class WhoWeAreModule { }
