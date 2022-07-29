@@ -1,0 +1,86 @@
+        <!-- CONTENT START -->
+        <div class="page-content">
+        
+            <!-- INNER PAGE BANNER -->
+            <div class="wt-bnr-inr overlay-wraper bg-center" style="background-image:url(/assets/images/banner/2.jpg);">
+            	<div class="overlay-main site-bg-secondry opacity-07"></div>
+                <div class="container">
+                    <div class="wt-bnr-inr-entry">
+                    	<div class="banner-title-outer">
+                        	<div class="banner-title-name">
+                        		<h2 class="site-text-primary">Who We Are</h2>
+                            </div>
+                        </div>
+                        <!-- BREADCRUMB ROW -->                            
+                        
+                            <div>
+                                <ul class="wt-breadcrumb breadcrumb-style-2">
+                                    <li><a href="javascript:void(0);">Home</a></li>
+                                    <li>Who We Are</li>
+                                </ul>
+                            </div>
+                        
+                        <!-- BREADCRUMB ROW END -->                        
+                    </div>
+                </div>
+            </div>
+            <!-- INNER PAGE BANNER END -->
+
+			<!-- SERVICE DETAIL SECTION START -->
+            <div class="section-full small-device  p-t80 p-b50 bg-white">
+                <div class="section-content">
+                    <div class="container">
+                    	<div class="row">
+                        
+                            <div class="col-lg-4 col-md-12 rightSidebar">
+                                <div class="all_services">
+                                    <ul>
+                                        <li><a class="btn" style="color: white;" (click)="overview()" class="{{overviewLink}}">Overview</a></li>
+                                        <li><a class="btn" style="color: white;" (click)=" visionValues()" class="{{vision}}">Vision & Values</a></li>
+                                        <li><a class="btn" style="color: white;" (click)="businessApproach()" class="{{businessApproachLink}}">Business Approach</a></li> 
+                                        <li><a class="btn" style="color: white;" (click)="certificates()" class="{{certificatesLink}}">Certificates</a></li>
+                                        <li><a class="btn" style="color: white;" (click)="nationalFootprint()" class="{{footprintLink}}">National Footprint</a></li>
+                                        <li><a class="btn" style="color: white;" (click)="qualityAssurance()" class="{{qualiityLink}}">Quality Assurance</a></li>
+                                        <li><a class="btn" style="color: white;" (click)="recognitionAwards()" class="{{recognitionLink}}">Recognition & Awards</a></li>
+                                        <li><a class="btn" style="color: white;" (click)="responsibilities()" class="{{responsibiliesLink}}">Coorporate Social Responsibility</a></li>
+                                        <li><a class="btn" style="color: white;" (click)="afriglobal()" class="{{afriglobalLink}}">Afriglobal Group</a></li>                                       
+                                    </ul>
+                                </div> 
+                                
+                                <div class="service-side-btn m-b30 site-bg-secondry p-a20 text-white">
+                                   <h2 class="wt-title">Company Profile</h2>
+                                    
+                                    
+                                    <div class="wt-icon-box-wraper left ">
+                                        <a href="#" class="btn-block  p-a15 m-tb10">
+                                            <span class="text-black m-r10"><i class="fa fa-file-pdf-o"></i></span>
+                                            <strong class="text-uppercase text-black">Download .PDF</strong>
+                                        </a>
+                                    </div>
+                                    <div class="wt-icon-box-wraper left">
+                                        <a href="#" class="btn-block  p-a15 m-tb10">
+                                            <span class="text-black m-r10"><i class="fa fa-file-word-o"></i></span>
+                                            <strong class="text-uppercase text-black"> Download .DOC</strong>
+                                        </a>
+                                    </div>
+                                    <div class="wt-icon-box-wraper left">
+                                        <a href="#" class="btn-block p-a15 m-t10">
+                                            <span class="text-black m-r10"><i class="fa fa-file-powerpoint-o"></i></span>
+                                            <strong class="text-uppercase text-black">Download .PPT</strong>
+                                        </a>
+                                    </div>                                 
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-8 col-md-12">
+                                <router-outlet></router-outlet>
+                            </div>
+                        </div>                            
+                    </div>                                 
+                </div>
+            </div>   
+            <!-- SERVICE DETAIL SECTION END --> 
+            
+        </div>
+        <!-- CONTENT END -->
+<!-- <router-outlet></router-outlet> -->

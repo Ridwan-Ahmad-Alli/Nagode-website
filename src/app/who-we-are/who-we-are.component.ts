@@ -1,0 +1,143 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+
+@Component({
+  selector: 'app-who-we-are',
+  templateUrl: './who-we-are.component.html',
+  styleUrls: ['./who-we-are.component.css']
+})
+export class WhoWeAreComponent implements OnInit {
+
+  overviewLink: any = "active";
+  afriglobalLink: any;
+  businessApproachLink: any;
+  certificatesLink: any;
+  responsibiliesLink: any;
+  footprintLink: any;
+  recognitionLink: any;
+  vision: any;
+  qualiityLink: any;
+
+
+  constructor(private router: Router) { }
+
+  ngOnInit(): void {
+  }
+
+  public overview(){
+    this.overviewLink= "active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/overview')
+  }
+
+  public afriglobal(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/afriglobal-group')
+  }
+
+  businessApproach(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/business-approach')
+  }
+  certificates(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/certificates')
+  }
+
+  responsibilities(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/cooperate-social-responsibilities')
+  }
+
+  nationalFootprint(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/national-footprint')
+  }
+
+  recognitionAwards(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="active"
+    this.vision="non-active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/recognition-awards')
+  }
+  visionValues(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="active"
+    this.qualiityLink="non-active"
+    this.router.navigateByUrl('/who-we-are/vision-values')
+  }
+
+  qualityAssurance(){
+    this.overviewLink= "non-active"
+    this.afriglobalLink= "non-active"
+    this.businessApproachLink= "non-active"
+    this.certificatesLink="non-active"
+    this.responsibiliesLink="non-active"
+    this.footprintLink="non-active"
+    this.recognitionLink="non-active"
+    this.vision="non-active"
+    this.qualiityLink="active"
+    this.router.navigateByUrl('/who-we-are/quality-assurance')
+  }
+
+}
