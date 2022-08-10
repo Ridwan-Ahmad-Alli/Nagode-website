@@ -174,5 +174,8 @@ export class HeaderComponent implements OnInit {
     this.router.navigateByUrl('/blog')
   }
 
+  public twiter(url: string){
+    window.open(url, "_blank");
+}
 
 }
