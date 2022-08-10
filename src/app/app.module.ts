@@ -16,6 +16,8 @@ import { BusinessModelComponent } from './components/business-model/business-mod
 import { SuppliersComponent } from './components/suppliers/suppliers.component';
 import { WhoWeAreModule } from './who-we-are/who-we-are.module';
 import { SectionHeaderComponent } from './components/section-header/section-header.component';
+import { PostDetailComponent } from './components/post-detail/post-detail.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -31,12 +33,14 @@ import { SectionHeaderComponent } from './components/section-header/section-head
     BlogComponent,
     BusinessModelComponent,
     SuppliersComponent,
-    SectionHeaderComponent
+    SectionHeaderComponent,
+    PostDetailComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    WhoWeAreModule
+    WhoWeAreModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

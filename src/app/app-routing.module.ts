@@ -7,6 +7,7 @@ import { BusinessUnitsModelComponent } from './components/business-units-model/b
 import { CareersComponent } from './components/careers/careers.component';
 import { ContactsComponent } from './components/contacts/contacts.component';
 import { HomeComponent } from './components/home/home.component';
+import { PostDetailComponent } from './components/post-detail/post-detail.component';
 import { ProductsComponent } from './components/products/products.component';
 import { SuppliersComponent } from './components/suppliers/suppliers.component';
 import { AfriglobalGroupComponent } from './who-we-are/components/afriglobal-group/afriglobal-group.component';
@@ -21,7 +22,8 @@ import { VisionValuesComponent } from './who-we-are/components/vision-values/vis
 import { WhoWeAreComponent } from './who-we-are/who-we-are.component';
 
 const routes: Routes = [
-  {path: '', component: HomeComponent},
+  {path: '', redirectTo: 'home', pathMatch: 'full'},
+  {path: 'home', component: HomeComponent},
   {path: 'affiliates', component: AffiliatesComponent},
   {path: 'products', component: ProductsComponent},
   {path: 'blog', component: BlogComponent},
@@ -30,6 +32,7 @@ const routes: Routes = [
   {path: 'careers', component: CareersComponent},
   {path: 'contact', component: ContactsComponent},
   {path: 'supliers', component: SuppliersComponent},
+  {path: 'post-detail/:id', component: PostDetailComponent},
   {path: 'who-we-are', component: WhoWeAreComponent, children: [
     {path: 'overview', component: OverviewComponent},
     {path: 'afriglobal-group', component: AfriglobalGroupComponent},

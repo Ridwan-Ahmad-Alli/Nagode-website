@@ -36,22 +36,21 @@
                     <div class="section-content">
                         <div class="row d-flex justify-content-center">
                         	<!--Block one-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let post of news">
                                 <div class="blog-post date-style-2">
                                     <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/1.jpg" alt=""></a>
+                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/{{post.image}}.jpg" alt=""></a>
                                     </div>
                                     <div class="wt-post-info bg-white p-t30">
                                         <div class="wt-post-meta ">
                                             <ul>
-                                                <li class="post-category"><span>Materials</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>
+                                                <li class="post-category"><span>Nagode</span> </li>
+                                                <li class="post-date">{{post.date}}</li>
+                                                <!-- <li class="post-comment">24 Comment</li> -->
                                             </ul>
                                         </div>                                 
                                         <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Technology is important for your business, you use technology makes
-</a></h3>
+                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">{{post.title}}</a></h3>
                                         </div>
                                         <div class="wt-post-readmore ">
                                             <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
@@ -60,210 +59,8 @@
                                 </div>
                             </div>
                             
-                            <!--Block two-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/2.jpg" alt=""></a>
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Technology</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>                                      
-                                            </ul>
-                                        </div>                                  
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Present you with examples of 3 posts from authority websites click
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>                                        
-                                    </div>                                
-                                </div>
-                            </div>
-                            
-                            <!--Block three-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/3.jpg" alt=""></a>
-
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Manufacturing</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>
-                                            </ul>
-                                        </div>                                  
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Explain to you why they work and what makes people click them
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>
-                                    </div>                                
-                                </div> 
-                            </div>    
-                            
-                        	<!--Block Four-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/4.jpg" alt=""></a>
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Materials</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>
-                                            </ul>
-                                        </div>                                 
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Technology is important for your business, you use technology makes
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>                                        
-                                   </div>                                
-                                </div>
-                            </div>
-                            
-                            <!--Block Five-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/5.jpg" alt=""></a>
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Technology</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>                                      
-                                            </ul>
-                                        </div>                                  
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Present you with examples of 3 posts from authority websites click
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>                                        
-                                    </div>                                
-                                </div>
-                            </div>
-                            
-                            <!--Block Six-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/6.jpg" alt=""></a>
-
-
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Manufacturing</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>
-                                            </ul>
-                                        </div>                                  
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Explain to you why they work and what makes people click them
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>
-                                    </div>                                
-                                </div> 
-                            </div>    
-                            
-                        	<!--Block Seven-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/7.jpg" alt=""></a>
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Materials</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>
-                                            </ul>
-                                        </div>                                 
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Technology is important for your business, you use technology makes
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>                                        
-                                   </div>                                
-                                </div>
-                            </div>
-                            
-                            <!--Block Eight-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/8.jpg" alt=""></a>
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Technology</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>                                      
-                                            </ul>
-                                        </div>                                  
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Present you with examples of 3 posts from authority websites click
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>                                        
-                                    </div>                                
-                                </div>
-                            </div>
-                            
-                            <!--Block Nine-->
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="blog-post date-style-2">
-                                    <div class="wt-post-media wt-img-effect zoom-slow">
-                                        <a href="javascript:;"><img src="/assets/images/blog/default/portrait/9.jpg" alt=""></a>
-
-
-                                    </div>
-                                    <div class="wt-post-info bg-white p-t30">
-                                        <div class="wt-post-meta ">
-                                            <ul>
-                                                <li class="post-category"><span>Manufacturing</span> </li>
-                                                <li class="post-date">February 28, 2020</li>
-                                                <li class="post-comment">24 Comment</li>
-                                            </ul>
-                                        </div>                                  
-                                        <div class="wt-post-title ">
-                                            <h3 class="post-title"><a href="javascript:;" class="site-text-secondry">Explain to you why they work and what makes people click them
-</a></h3>
-                                        </div>
-                                        <div class="wt-post-readmore ">
-                                            <a href="blog-post-right-sidebar.html" class="site-button-link black">Read More</a>
-                                        </div>
-                                    </div>                                
-                                </div> 
-                            </div>                                                                                                                   
+                                
+                                                                                                                        
                                                         
                         </div>
                         
