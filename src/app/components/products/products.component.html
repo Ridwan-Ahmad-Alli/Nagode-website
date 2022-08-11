@@ -1,3 +1,89 @@
+
+  
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel"></h5>Product Details
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <div class="row">
+                <div class="col-md-6 d-flex justify-content-center">
+                    <img src="/assets/images/products/pic-1.jpg" alt="">
+                </div>
+                <div class="col-md-6">
+                    <span style="color: grey;">{{productData.product_availability}}</span>
+                    <h3>{{productData.products_name}}</h3>
+                    <p>
+                        {{productData.product_description}} {{productData.product_availability}}
+                    </p>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" data-toggle="modal" data-target="#orderModal" data-dismiss="modal" class="btn btn-primary">Order</button> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="modal-title" id="exampleModalLabel">Order</h3>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex justify-content-between">
+                    <div><h4>{{productData.products_name}}</h4> </div>
+                    <div><h5>{{productData.product_availability}}</h5></div>
+                </div>
+                <div>
+                    {{productData.product_description}}
+                </div>
+
+                <form>
+                    <div class="form-row">
+                      <div class="col">
+                        <input type="text" class="form-control" placeholder="Name">
+                      </div>
+                      <div class="col">
+                        <input type="text" class="form-control" placeholder="Email">
+                      </div>
+                    </div>
+                    <br>
+                    <div class="form-row">
+                        <div class="col">
+                          <input type="text" class="form-control" placeholder="Phone Number">
+                        </div>
+                      </div>
+                      <br>
+                      <div class="form-row">
+                        <div class="col">
+                            <textarea class="form-control" placeholder="quantity specification" required></textarea>
+                        </div>
+                      </div>
+                  </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              <button type="button" (click)="order()" class="btn btn-primary">Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  
 <app-section-header></app-section-header>
       
       <!-- CONTENT START -->
@@ -36,7 +122,10 @@
                         
                             <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 m-b30">                       
                             
-                                <div class="row">
+                                <div class="row" infiniteScroll
+                                [infiniteScrollDistance]="2"
+                                [infiniteScrollThrottle]="50"
+                                (scrolled)="onScroll()">
                                     <!-- COLUMNS 1 -->
                                     <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products">
                                         <div class="wt-box wt-product-box block-shadow  overflow-hide">
@@ -44,19 +133,17 @@
                                                 <img src="/assets/images/products/pic-1.jpg" alt="">
                                                 <div class="overlay-bx">
                                                     <div class="overlay-icon">
-                                                        <a href="javascript:void(0);">
+                                                        <a class="btn "data-toggle="modal" (click)="formData(row.products_name, row.product_category, row.product_description, row.product_availability)" data-target="#exampleModal" href="javascript:void(0);">
                                                             <i class="fa fa-cart-plus wt-icon-box-xs"></i>
                                                         </a>
-                                                        <a class="mfp-link" href="javascript:void(0);">
-                                                            <i class="fa fa-heart wt-icon-box-xs"></i>
-                                                        </a>
+                                                        
                                                   </div>
                                                 </div>
                                             </div>
                                             <div class="wt-info  text-center">
                                                  <div class="p-a20 bg-white">
                                                     <h3 class="wt-title">
-                                                        <a href="/assets/product-detail.html">{{row.products_name}}</a>
+                                                        <a href="/assets/product-detail.html"> {{row.products_name}}</a>
                                                     </h3>
 
                                                  </div>

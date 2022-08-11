@@ -18,6 +18,7 @@ import { WhoWeAreModule } from './who-we-are/who-we-are.module';
 import { SectionHeaderComponent } from './components/section-header/section-header.component';
 import { PostDetailComponent } from './components/post-detail/post-detail.component';
 import { HttpClientModule } from '@angular/common/http';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 @NgModule({
   declarations: [
@@ -34,13 +35,15 @@ import { HttpClientModule } from '@angular/common/http';
     BusinessModelComponent,
     SuppliersComponent,
     SectionHeaderComponent,
-    PostDetailComponent
+    PostDetailComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     WhoWeAreModule,
-    HttpClientModule
+    HttpClientModule,
+    InfiniteScrollModule 
+    
   ],
   providers: [],
   bootstrap: [AppComponent]
