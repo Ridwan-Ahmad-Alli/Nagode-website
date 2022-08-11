@@ -9,15 +9,15 @@ import { ServerReequestService } from 'src/app/services/server-reequest.service'
 export class ProductsComponent implements OnInit {
 
   products:any;
-  productData = {
-    "product_id": "",
-    "products_name": "",
-    "product_price": "",
-    "product_category": "",
-    "product_description": "",
-    "product_availability": "",
-    "featured": ""
-  }
+    // productData = {
+    //   "product_id": "",
+    //   "products_name": "",
+    //   "product_price": "",
+    //   "product_category": "",
+    //   "product_description": "",
+    //   "product_availability": "",
+    //   "featured": ""
+    // }
   constructor(private api: ServerReequestService) { }
 
   ngOnInit(): void {
@@ -32,16 +32,14 @@ export class ProductsComponent implements OnInit {
     )
   }
 
-  formData(name:any, category:any, description:any, availability:any, featured:any, ){
-    this.productData.products_name= name
-    this.productData.product_category = category
-    this.productData.product_description = description
-    this.productData.product_availability = availability
-    this.productData.featured = featured
-    console.log(this.productData.products_name)
-  
+//   public formData(name:any, category:any, description:any, availability:any, ){
+//     this.productData.products_name= name
+//     this.productData.product_category = category
+//     this.productData.product_description = description
+//     this.productData.product_availability = availability
+//     console.log(this.productData.products_name) 
 
-}
+// }
 
 
 
