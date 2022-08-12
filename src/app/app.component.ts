@@ -34,7 +34,8 @@ export class AppComponent {
       res=>{console.log(res)},
       err=>console.log(err)
     )
-
+    
+    alert("qoute successful")
     this.clearContactData()
   }
 

@@ -11,6 +11,7 @@ export class ProductsComponent implements OnInit {
   products:any[] = [];
   prods:any;
   sum = 20;
+  employess:{ name: string, department: string }[]=[]
   direction = "";
     productData = {
       "product_id": "",
@@ -49,14 +50,28 @@ export class ProductsComponent implements OnInit {
     this.api.get("products/all-products").subscribe(
       res=>{ this.prods= res;
             this.products = this.prods;
-            console.log(this.products)
-        //  for( let prod of this.prods){
-        //   this.products = prod;
-        //  }
+            console.log(this.products);
+            this.filter
       },
       err=>{console.log(err)}
     )
   }
+
+  public filter(){
+    this.employess = [
+      { name: 'Alice', department: 'accounting' },
+      { name: 'Bob', department: 'human resources' },
+      { name: 'Carl', department: 'accounting' },
+    ];
+
+    const result = this.employess.find((obj) => {
+      return obj.name === 'Bob';
+    });
+
+    console.log(result)
+  }
+
+  
 
   public formData(name:any, category:any, description:any, availability:any, ){
     this.productData.products_name= name
@@ -105,9 +120,10 @@ addItems(_method: string) {
 order(name:any){
   this.orderData.product_name = name
   this.api.post("orders/create-order", this.orderData).subscribe(
-    res=>{location.reload()},
+    res=>{console.log(res)},
     err=>console.log()
   )
+  alert("Order successful")
   location.reload()
   console.log(this.orderData)
 }
