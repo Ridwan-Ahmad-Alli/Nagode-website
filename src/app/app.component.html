@@ -47,7 +47,7 @@
                           </div>
                       </div>
                       <div class="col-lg-8 col-md-8">
-                          <form class="cons-contact-form" method="post" action="https://thewebmax.com/industro/form-handler2.php">
+                          <form class="cons-contact-form" method="post" action="">
                               <div class="m-b30">
                                   <!-- TITLE START -->
                                    <h2 class="m-b30">Get In Touch</h2>
@@ -55,19 +55,19 @@
                                       <div class="row">
                                          <div class="col-md-6 col-sm-6">
                                               <div class="form-group">
-                                                  <input name="username" type="text" required class="form-control" placeholder="Name">
+                                                  <input [(ngModel)]="contactData.contact_name" name="contact_name" type="text" required class="form-control" placeholder="Name">
                                               </div>
                                           </div>
                                           
                                           <div class="col-md-6 col-sm-6">
                                               <div class="form-group">
-                                                 <input name="email" type="text" class="form-control" required placeholder="Email">
+                                                 <input [(ngModel)]="contactData.contact_email" name="contact_email" type="text" class="form-control" required placeholder="Email">
                                               </div>
                                           </div>
                                           
                                           <div class="col-md-6 col-sm-6">
                                               <div class="form-group">
-                                                  <input name="phone" type="text" class="form-control" required placeholder="Phone">
+                                                  <input [(ngModel)]="contactData.contact_phone" name="contact_phone" type="text" class="form-control" required placeholder="Phone">
                                                </div>
                                           </div>
                                           
@@ -75,12 +75,12 @@
                                           
                                           <div class="col-md-12">
                                               <div class="form-group">
-                                                 <textarea name="message" class="form-control" rows="4" placeholder="Message"></textarea>
+                                                 <textarea [(ngModel)]="contactData.contact_message" name="contact_message" class="form-control" rows="4" placeholder="Message"></textarea>
                                                </div>
                                           </div>
                                           
                                          <div class="col-md-12">
-                                              <button type="submit" class="site-button site-btn-effect">Submit Now</button>
+                                              <button type="submit" (click)="contact()" class="site-button site-btn-effect">Submit Now</button>
                                           </div>
                                           
                                       </div>

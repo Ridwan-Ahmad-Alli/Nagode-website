@@ -19,6 +19,7 @@ import { SectionHeaderComponent } from './components/section-header/section-head
 import { PostDetailComponent } from './components/post-detail/post-detail.component';
 import { HttpClientModule } from '@angular/common/http';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     AppRoutingModule,
     WhoWeAreModule,
     HttpClientModule,
-    InfiniteScrollModule 
+    InfiniteScrollModule ,
+    FormsModule
     
   ],
   providers: [],

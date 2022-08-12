@@ -11,7 +11,6 @@ export class ProductsComponent implements OnInit {
   products:any[] = [];
   prods:any;
   sum = 20;
-  orderData:any;
   direction = "";
     productData = {
       "product_id": "",
@@ -22,6 +21,18 @@ export class ProductsComponent implements OnInit {
       "product_availability": "",
       "featured": ""
     }
+
+    orderData:any = {
+      "customer_name": "",
+      "customer_email": "",
+      "customer_phone": "",
+      "product_name": "",
+      "product_quantity": "",
+      "product_price": "0000",
+      "order_status": "Pending"
+    }
+
+
   constructor(private api: ServerReequestService) { this.appendItems(); }
 
   ngOnInit(): void {
@@ -91,13 +102,25 @@ addItems(_method: string) {
   }
 }
 
-order(){
+order(name:any){
+  this.orderData.product_name = name
   this.api.post("orders/create-order", this.orderData).subscribe(
-    res=>{console.log(res)},
+    res=>{location.reload()},
     err=>console.log()
   )
+  location.reload()
+  console.log(this.orderData)
 }
 
+
+clearOrderData(){
+  this.orderData.customer_name = "";
+  this.orderData.customer_email = "";
+  this.orderData.customer_phone = "";
+  this.orderData.product_name = "";
+  this.orderData.product_quantity = "",
+  this.orderData.product_price = ""
+}
 
 
 

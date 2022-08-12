@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ServerReequestService } from 'src/app/services/server-reequest.service';
 
 @Component({
   selector: 'app-header',
@@ -18,7 +19,14 @@ export class HeaderComponent implements OnInit {
   vision: any;
   qualiityLink: any;
 
-  constructor(private router: Router) { }
+  contactData = {
+    "contact_name": "",
+    "contact_email": "",
+    "contact_phone": "",
+    "message": ""
+  }
+
+  constructor(private router: Router, private api: ServerReequestService) { }
 
   ngOnInit(): void {
   }
@@ -177,5 +185,7 @@ export class HeaderComponent implements OnInit {
   public twiter(url: string){
     window.open(url, "_blank");
 }
+
+ 
 
 }
