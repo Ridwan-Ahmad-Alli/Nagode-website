@@ -118,6 +118,11 @@
                 <div class="container">
                     <div class="section-content">
 
+                        <div>
+                            <input type="text" [(ngModel)]="filterData">
+                        </div>
+                        <br>
+
                         <div class="row d-flex justify-content-center">
                         
                             <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 m-b30">                       
@@ -127,13 +132,13 @@
                                 [infiniteScrollThrottle]="50"
                                 (scrolled)="onScroll()">
                                     <!-- COLUMNS 1 -->
-                                    <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products">
+                                    <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products | filter:filterData">
                                         <div class="wt-box wt-product-box block-shadow  overflow-hide">
                                             <div class="wt-thum-bx wt-img-overlay1 wt-img-effect zoom">
                                                 <img src="/assets/images/products/pic-1.jpg" alt="">
                                                 <div class="overlay-bx">
                                                     <div class="overlay-icon">
-                                                        <a class="btn "data-toggle="modal" (click)="formData(row.products_name, row.product_category, row.product_description, row.product_availability)" data-target="#exampleModal" href="javascript:void(0);">
+                                                        <a class="btn "data-toggle="modal" data-target="#exampleModal" href="javascript:void(0);">
                                                             <i class="fa fa-cart-plus wt-icon-box-xs"></i>
                                                         </a>
                                                         
@@ -145,6 +150,7 @@
                                                     <h3 class="wt-title">
                                                         <a href="/assets/product-detail.html"> {{row.products_name}}</a>
                                                     </h3>
+                                                    <span>{{row.product_category}}</span>
 
                                                  </div>
                                             </div>
@@ -186,29 +192,28 @@
                                                 
                                             </div>
                                             <ul>
-                                                <li><a class="btn" >Adhesive</a><span class="badge">9</span></li>
-                                                <li><a href="javascript:void(0);">Beverages</a><span class="badge">28</span></li>
-                                                <li><a href="javascript:void(0);">Construction</a><span class="badge">19</span></li>
-                                                <li><a href="javascript:void(0);">Cosmetics</a><span class="badge">51</span></li>
-                                                <li><a href="javascript:void(0);">Detergent</a><span class="badge">11</span></li>
-                                                <li><a href="javascript:void(0);">Ehanol</a><span class="badge">1</span></li>
-                                                <li><a href="javascript:void(0);">Industrial Gas</a><span class="badge">1</span></li> 
-                                                <li><a href="javascript:void(0);">Industrial Solvent</a><span class="badge">13</span></li> 
-                                                <li><a href="javascript:void(0);">Food</a><span class="badge">42</span></li> 
-                                                <li><a href="javascript:void(0);">Glass</a><span class="badge">1</span></li> 
-                                                <li><a href="javascript:void(0);">Ink</a><span class="badge">19</span></li> 
-                                                <li><a href="javascript:void(0);">Leather</a><span class="badge">7</span></li> 
-                                                <li><a href="javascript:void(0);">Lubricant</a><span class="badge">7</span></li>
-                                                <li><a href="javascript:void(0);">Mining </a><span class="badge">4</span></li>
-                                                <li><a href="javascript:void(0);">Oil Field</a><span class="badge">26</span></li>
-                                                <li><a href="javascript:void(0);">Paint Intermediates</a><span class="badge">9</span></li>
-                                                <li><a href="javascript:void(0);">Paint</a><span class="badge">75</span></li>
-                                                <li><a href="javascript:void(0);">Pharma</a><span class="badge">30</span></li> 
-                                                <li><a href="javascript:void(0);">Plastic</a><span class="badge">5</span></li>   
-                                                <li><a href="javascript:void(0);">PU</a><span class="badge">16</span></li>
-                                                <li><a href="javascript:void(0);">Rigid</a><span class="badge">4</span></li>
-                                                <li><a href="javascript:void(0);">Textile</a><span class="badge">8</span></li>
-                                                <li><a href="javascript:void(0);">Water Treatment</a><span class="badge">6</span></li>
+                                                <li><a class="btn" (click)="filter(cat1)" >Adhesive</a><span class="badge">9</span></li>
+                                                <li><a class="btn" (click)="filter(cat2)">Beverages</a><span class="badge">28</span></li>
+                                                <li><a class="btn" (click)="filter(cat3)">Construction</a><span class="badge">19</span></li>
+                                                <li><a class="btn" (click)="filter(cat4)">Cosmetics</a><span class="badge">51</span></li>
+                                                <li><a class="btn" (click)="filter(cat5)">Detergent</a><span class="badge">11</span></li>
+                                                <li><a class="btn" (click)="filter(cat6)">Ehanol</a><span class="badge">1</span></li>
+                                                <li><a class="btn" (click)="filter(cat7)">Industrial Gas</a><span class="badge">1</span></li> 
+                                                <li><a class="btn" (click)="filter(cat8)">Industrial Solvent</a><span class="badge">13</span></li> 
+                                                <li><a class="btn" (click)="filter(cat9)">Food</a><span class="badge">42</span></li> 
+                                                <li><a class="btn" (click)="filter(cat10)">Glass</a><span class="badge">1</span></li> 
+                                                <li><a class="btn" (click)="filter(cat11)">Ink</a><span class="badge">19</span></li> 
+                                                <li><a class="btn" (click)="filter(cat12)">Leather</a><span class="badge">7</span></li> 
+                                                <li><a class="btn" (click)="filter(cat13)">Lubricant</a><span class="badge">7</span></li>
+                                                <li><a class="btn" (click)="filter(cat14)">Mining </a><span class="badge">4</span></li>
+                                                <li><a class="btn" (click)="filter(cat15)">Oil Field</a><span class="badge">26</span></li>
+                                                <li><a class="btn" (click)="filter(cat16)">Paint</a><span class="badge">75</span></li>
+                                                <li><a class="btn" (click)="filter(cat17)">Pharma</a><span class="badge">30</span></li> 
+                                                <li><a class="btn" (click)="filter(cat18)">Plastic</a><span class="badge">5</span></li>   
+                                                <li><a class="btn" (click)="filter(cat19)">PU</a><span class="badge">16</span></li>
+                                                <li><a class="btn" (click)="filter(cat20)">Rigid</a><span class="badge">4</span></li>
+                                                <li><a class="btn" (click)="filter(cat21)">Textile</a><span class="badge">8</span></li>
+                                                <li><a class="btn" (click)="filter(cat22)">Water Treatment</a><span class="badge">6</span></li>
                                                                                             
                                             </ul>
                                         </div>                                               

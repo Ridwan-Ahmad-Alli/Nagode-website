@@ -20,6 +20,7 @@ import { PostDetailComponent } from './components/post-detail/post-detail.compon
 import { HttpClientModule } from '@angular/common/http';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { FormsModule } from '@angular/forms';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { FormsModule } from '@angular/forms';
     SuppliersComponent,
     SectionHeaderComponent,
     PostDetailComponent,
+    
   ],
   imports: [
     BrowserModule,
@@ -44,7 +46,8 @@ import { FormsModule } from '@angular/forms';
     WhoWeAreModule,
     HttpClientModule,
     InfiniteScrollModule ,
-    FormsModule
+    FormsModule,
+    Ng2SearchPipeModule
     
   ],
   providers: [],

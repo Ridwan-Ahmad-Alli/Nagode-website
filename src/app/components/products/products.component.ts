@@ -11,8 +11,32 @@ export class ProductsComponent implements OnInit {
   products:any[] = [];
   prods:any;
   sum = 20;
-  employess:{ name: string, department: string }[]=[]
+
+  cat1 = "Adhesive" 
+  cat2 = "Bevarages"
+  cat3 ="Construction"
+  cat4 ="Cosmetics"
+  cat5 ="Detergent"
+  cat6 ="Ethanol"
+  cat7 ="Industrial Gas"
+  cat8 ="Industrial Solvent"
+  cat9 ="Food"
+  cat10 ="Glass"
+  cat11 ="Ink"
+  cat12 ="Leather"
+  cat13 ="Lubricant"
+  cat14 ="Mining"
+  cat15 ="Oil Field"
+  cat16 ="Paints"
+  cat17 ="Pharma"
+  cat18 ="Plastic"
+  cat19 ="Pu"
+  cat20 ="Rigid"
+  cat21 ="Textile"
+  cat22 ="Water Treatment"
+
   direction = "";
+    filterData: any;
     productData = {
       "product_id": "",
       "products_name": "",
@@ -34,7 +58,7 @@ export class ProductsComponent implements OnInit {
     }
 
 
-  constructor(private api: ServerReequestService) { this.appendItems(); }
+  constructor(private api: ServerReequestService) {  }
 
   ngOnInit(): void {
     
@@ -51,36 +75,40 @@ export class ProductsComponent implements OnInit {
       res=>{ this.prods= res;
             this.products = this.prods;
             console.log(this.products);
-            this.filter
       },
       err=>{console.log(err)}
     )
   }
 
-  public filter(){
-    this.employess = [
-      { name: 'Alice', department: 'accounting' },
-      { name: 'Bob', department: 'human resources' },
-      { name: 'Carl', department: 'accounting' },
-    ];
-
-    const result = this.employess.find((obj) => {
-      return obj.name === 'Bob';
-    });
-
-    console.log(result)
+  public filter(data:any){
+    this.filterData = data;
   }
+
+  // public filter(dats:{
+  //   "products_name": string,
+  //   "product_price": string,
+  //   "product_category": string,
+  //   "product_description": string,
+  //   "product_availability": string,
+  //   "featured": string
+  // }[]){
+  //   const result = dats.find((obj) => {
+  //     return obj.product_category === 'Adhesive';
+  //   });
+
+  //   console.log(result)
+  // }
 
   
 
-  public formData(name:any, category:any, description:any, availability:any, ){
-    this.productData.products_name= name
-    this.productData.product_category = category
-    this.productData.product_description = description
-    this.productData.product_availability = availability
-    console.log(this.productData.products_name) 
+//   public formData(name:any, category:any, description:any, availability:any, ){
+//     this.productData.products_name= name
+//     this.productData.product_category = category
+//     this.productData.product_description = description
+//     this.productData.product_availability = availability
+//     console.log(this.productData.products_name) 
 
-}
+// }
 
 onScrollDown(ev: any) {
   console.log("scrolled down!!", ev);
