@@ -8,9 +8,11 @@ import { ServerReequestService } from 'src/app/services/server-reequest.service'
 })
 export class ProductsComponent implements OnInit {
 
-  products:any[] = [];
+  products:any;
   prods:any;
-  sum = 20;
+  start = 0;
+  end = 10;
+  
 
   cat1 = "Adhesive" 
   cat2 = "Bevarages"
@@ -65,85 +67,24 @@ export class ProductsComponent implements OnInit {
     this.getProducts()
   }
 
-  onScroll() {
-    console.log("scrolled!!");
-  }
-
   public getProducts(){
     console.log("hello am working")
     this.api.get("products/all-products").subscribe(
       res=>{ this.prods= res;
-            this.products = this.prods;
+            this.products = this.prods.slice(this.start, this.end);
             console.log(this.products);
       },
       err=>{console.log(err)}
     )
   }
 
+
+
   public filter(data:any){
     this.filterData = data;
   }
 
-  // public filter(dats:{
-  //   "products_name": string,
-  //   "product_price": string,
-  //   "product_category": string,
-  //   "product_description": string,
-  //   "product_availability": string,
-  //   "featured": string
-  // }[]){
-  //   const result = dats.find((obj) => {
-  //     return obj.product_category === 'Adhesive';
-  //   });
 
-  //   console.log(result)
-  // }
-
-  
-
-//   public formData(name:any, category:any, description:any, availability:any, ){
-//     this.productData.products_name= name
-//     this.productData.product_category = category
-//     this.productData.product_description = description
-//     this.productData.product_availability = availability
-//     console.log(this.productData.products_name) 
-
-// }
-
-onScrollDown(ev: any) {
-  console.log("scrolled down!!", ev);
-
-  this.sum += 10;
-  // this.appendItems();
-  
-  this.direction = "scroll down";
-}
-
-onScrollUp(ev: any) {
-  console.log("scrolled up!", ev);
-  this.sum += 10;
-  this.prependItems();
-
-  this.direction = "scroll up";
-}
-
-appendItems() {
-  this.addItems("push");
-}
-
-prependItems() {
-  this.addItems("unshift");
-}
-
-addItems(_method: string) {
-  for (let i = 0; i < this.sum; ++i) {
-    if( _method === 'push'){
-      this.products.push([i].join(""));
-    }else if( _method === 'unshift'){
-      this.products.unshift([i].join(""));
-    }
-  }
-}
 
 order(name:any){
   this.orderData.product_name = name

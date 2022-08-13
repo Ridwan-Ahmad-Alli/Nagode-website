@@ -118,8 +118,21 @@
                 <div class="container">
                     <div class="section-content">
 
-                        <div>
+                        <!-- <div>
                             <input type="text" [(ngModel)]="filterData">
+                        </div> -->
+
+                        <div class="widget p-a20">
+                            <div class="search-bx">
+                                <form role="search" method="post">
+                                    <div class="input-group">
+                                        <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Search for name or category">
+                                        <span class="input-group-btn">
+                                            <button  type="submit" class="btn"><i class="fa fa-search"></i></button>
+                                        </span>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                         <br>
 
@@ -127,10 +140,7 @@
                         
                             <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 m-b30">                       
                             
-                                <div class="row" infiniteScroll
-                                [infiniteScrollDistance]="2"
-                                [infiniteScrollThrottle]="50"
-                                (scrolled)="onScroll()">
+                                <div class="row" >
                                     <!-- COLUMNS 1 -->
                                     <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products | filter:filterData">
                                         <div class="wt-box wt-product-box block-shadow  overflow-hide">
@@ -156,6 +166,8 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                   
                                     
                                     
                                     
@@ -175,9 +187,9 @@
                                             <div class="search-bx">
                                                 <form role="search" method="post">
                                                     <div class="input-group">
-                                                        <input name="news-letter" type="text" class="form-control" placeholder="Write your text">
+                                                        <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Write your text">
                                                         <span class="input-group-btn">
-                                                            <button type="submit" class="btn"><i class="fa fa-search"></i></button>
+                                                            <button  type="submit" class="btn"><i class="fa fa-search"></i></button>
                                                         </span>
                                                     </div>
                                                 </form>
