@@ -22,8 +22,8 @@ import { VisionValuesComponent } from './who-we-are/components/vision-values/vis
 import { WhoWeAreComponent } from './who-we-are/who-we-are.component';
 
 const routes: Routes = [
-  {path: '', redirectTo: 'home', pathMatch: 'full'},
-  {path: 'home', component: HomeComponent},
+  // {path: '', redirectTo: 'home', pathMatch: 'full'},
+  {path: '', component: HomeComponent},
   {path: 'affiliates', component: AffiliatesComponent},
   {path: 'products', component: ProductsComponent},
   {path: 'blog', component: BlogComponent},
