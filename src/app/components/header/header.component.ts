@@ -150,6 +150,10 @@ export class HeaderComponent implements OnInit {
   }
 
 
+  public home(){
+    this.router.navigateByUrl('/home')
+  }
+
   public affiliates(){
     this.router.navigateByUrl('/affiliates')
   }
