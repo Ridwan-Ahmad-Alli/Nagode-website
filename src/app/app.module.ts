@@ -21,6 +21,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { FormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
+import { BlogDetailComponent } from './components/blog-detail/blog-detail.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
     SuppliersComponent,
     SectionHeaderComponent,
     PostDetailComponent,
+    BlogDetailComponent,
     
   ],
   imports: [
