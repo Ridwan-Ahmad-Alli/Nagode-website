@@ -16,6 +16,7 @@ export class PostDetailComponent implements OnInit {
   }
 
   detail: any;
+  fetured: any;
   id: any;
   news = [
     
