@@ -1,6 +1,50 @@
 
-  
-  <!-- Modal -->
+   <!--Cart Modal -->
+   <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Cart</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <div class="row">
+               
+                    <div class="card" *ngFor="let row of cartProducts">
+                      <div class="card-body d-flex justify-content-between">
+                        <div class="image">
+                            <img src="/assets/images/products/pic-1.jpg" width="80px" alt="">
+                        </div>
+
+                        <div class="name ">
+                            <h3>{{row.products_name}}</h3>
+                        </div>
+
+                        <div class="quantity">
+                            <h3>{{row.quantity}}</h3>
+                        </div>
+
+                        <div class="availability">
+                            <h3>{{row.product_availability}}</h3>
+                        </div>
+                      </div>
+                    </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn" data-dismiss="modal"  data-toggle="modal" data-target="#orderModal" style="background-color: rgb(245, 129, 30)">Order</button> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <!--Product Detail Modal -->
   <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
@@ -22,19 +66,22 @@
                     <p>
                         {{productData.product_description}} {{productData.product_availability}}
                     </p>
+                    <p>
+                      <input [(ngModel)]="quantity" name="quantity" type="number" placeholder="input quantity">
+                    </p>
                 </div>
             </div>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" data-toggle="modal" data-target="#orderModal" data-dismiss="modal" class="btn" style="background-color: rgb(245, 129, 30)">Order</button> 
+          <button type="button" (click)="addToCart()" class="btn" style="background-color: rgb(245, 129, 30)">Add to Cart</button> 
         </div>
       </div>
     </div>
   </div>
 
-    <!-- Modal -->
+    <!-- Order Modal -->
     <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
@@ -45,21 +92,23 @@
               </button>
             </div>
             <div class="modal-body">
-                <div class="d-flex justify-content-between">
-                    <div><h4>{{productData.products_name}}</h4> </div>
-                    <div><h5>{{productData.product_availability}}</h5></div>
-                </div>
-                <div>
-                    {{productData.product_description}}
-                </div>
-
+                
                 <form>
                     <div class="form-row">
                       <div class="col">
-                        <input [(ngModel)]="orderData.customer_name" name="customer_name" type="text" class="form-control" placeholder="Name">
+                        <input [(ngModel)]="orderData.customer_firstName" name="customer_firstName" type="text" class="form-control" placeholder="First Name">
                       </div>
                       <div class="col">
-                        <input type="text" [(ngModel)]="orderData.customer_email" name="customer_email" class="form-control" placeholder="Email">
+                        <input type="text" [(ngModel)]="orderData.customer_lastName" name="customer_lastName" class="form-control" placeholder="Last Name">
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="col">
+                        <input [(ngModel)]="orderData.customer_email" name="customer_email" type="text" class="form-control" placeholder="Email">
+                      </div>
+                      <div class="col">
+                        <input type="text" [(ngModel)]="orderData.customer_address" name="customer_address" class="form-control" placeholder="Address">
                       </div>
                     </div>
                     <br>
@@ -67,12 +116,20 @@
                         <div class="col">
                           <input type="text" [(ngModel)]="orderData.customer_phone" name="customer_phone" class="form-control" placeholder="Phone Number">
                         </div>
+                        
                       </div>
                       <br>
                       <div class="form-row">
+                        
                         <div class="col">
-                            <textarea [(ngModel)]="orderData.product_quantity" name="product_quantity" class="form-control" placeholder="quantity specification" required></textarea>
+                            <select style="border: 1px solid black;" [(ngModel)]="orderData.measure" name="measure" class="form-control" id="measure" placeholder="measure">
+                              <option>Drum</option>
+                              <option>Bag</option>
+                              <option>Keg</option>
+                              
+                            </select>
                         </div>
+                        
                       </div>
                   </form>
             </div>
@@ -149,7 +206,7 @@
                                                 <div class="overlay-bx">
                                                     <div class="overlay-icon">
                                                         <a class="btn "data-toggle="modal" data-target="#exampleModal" href="javascript:void(0);">
-                                                            <i class="fa fa-cart-plus wt-icon-box-xs"></i>
+                                                            <i (click)="viewProduct(row)" class="fa fa-cart-plus wt-icon-box-xs"></i>
                                                         </a>
                                                         
                                                   </div>

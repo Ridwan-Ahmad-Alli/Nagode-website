@@ -17,10 +17,12 @@ export class SectionHeaderComponent implements OnInit {
   recognitionLink: any;
   vision: any;
   qualiityLink: any;
+  cartProducts:any;
 
   constructor(private router: Router) { }
 
   ngOnInit(): void {
+    
   }
 
   public overview(){
