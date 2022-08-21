@@ -29,7 +29,7 @@
             </div>
             <!-- INNER PAGE BANNER END --> 
             
-            <div class="container">
+            <div class="container" *ngIf="show == 0">
                 <div class="row">
                     <div class="col-md-2"></div>
                     <div class="col-md-8 text-center">
@@ -49,39 +49,47 @@
 
             <!-- ABOUT SECTION START -->
             <div class="section-full welcome-section-outer">
-                <!-- <div class="welcome-section-top bg-white p-tb80">
-                    <div class="container">
+                <div class="welcome-section-top bg-white p-tb80">
+                    <div class="container mt-3" *ngFor="let row of careers" style="background-color: rgb(243, 248, 255);">
+                        <h2>{{row.career_role}}</h2>
                         <div class="row">
-                        
                             <div class="col-lg-6 col-md-12">
-                                <div class="img-colarge">
-                                    <div class="colarge-1"><img src="/assets/images/colarge/f1.jpg" alt="" class="slide-righ"></div>
-                                    <div class="since-year-outer"><div class="since-year"><span></span><strong></strong></div></div>
-                                </div>
-                            </div>  
-                                                    
-                            <div class="col-lg-6 col-md-12">
-                                <div class="welcom-to-section"> -->
+                                <div class="welcom-to-section"> 
                                     <!-- TITLE START-->
-                                    <!-- <div class="left wt-small-separator-outer">
+                                    <div class="left wt-small-separator-outer">
                                         <div class="wt-small-separator site-text-primary">
                                             <div  class="sep-leaf-left"></div>
                                             <div></div>
                                             <div  class="sep-leaf-right"></div>
                                         </div>
                                     </div>
-                                    <h2>INDENTING</h2> -->
+                                    <h3>Responsibilities</h3> 
                                     <!-- TITLE END-->
                                     
-                                    <!-- <p>With this business model, we offer the following to the customers:</p> 
-                                    
-                                    <ol class="site-list-style-one">
-                                        <li>Being associated with the major global suppliers, we bring the best quality and competitively priced international products to the region.</li>
-                                        <li>This model is good for the customers who have sound financial backing and  who have L/C  facilities and ready to open import license  e. form M. We are empowered to act as indenter with terms of the sale established by the producer.</li>
-                                        <li>We monitor and manage the entire import process on behalf of the customers based on the pro-forma invoice from the producer and communicate real time with the customer on the status of the cargo.</li>
-                                        <li>In case of delay in arrival of indent cargo  we – being involved in local stock and sales operation – offer temporary  raw material  stock  to the customers for  its production  resulting into  continuity of  factory operation .</li>
-                                        <li>The customer pays money in international acceptable currency e.g. Dollar, Euro, Pounds.</li>
+                                    <ol class="site-list-style-one" *ngFor="let row1 of row.responsibility">
+                                        <li>{{row1}}</li>
                                         
+                                    </ol>
+
+
+                                </div>
+                            </div>  
+                                                    
+                            <div class="col-lg-6 col-md-12">
+                                <div class="welcom-to-section"> 
+                                    <!-- TITLE START-->
+                                    <div class="left wt-small-separator-outer">
+                                        <div class="wt-small-separator site-text-primary">
+                                            <div  class="sep-leaf-left"></div>
+                                            <div></div>
+                                            <div  class="sep-leaf-right"></div>
+                                        </div>
+                                    </div>
+                                    <h3>Qualification</h3> 
+                                    <!-- TITLE END-->
+                                    
+                                    <ol class="site-list-style-one" *ngFor="let row2 of row.requirement">
+                                        <li>{{row2}}</li>
                                     </ol>
 
 
@@ -89,8 +97,19 @@
                             </div>
 
                         </div>
+
+                        <div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h3>Application Process</h3>
+                                    <p>{{row.process}}</p>
+                                </div>
+                            </div>
+                            <hr>
+                        </div>
                     </div> 
-                </div> -->
+                    
+                </div>
             </div>   
             <!-- ABOUT SECTION  SECTION END --> 
             
