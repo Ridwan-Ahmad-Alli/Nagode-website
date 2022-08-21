@@ -24,7 +24,8 @@
                         </div>
 
                         <div class="quantity">
-                            <h3>{{row.quantity}}</h3>
+                            <h3>{{row.quantity}} {{row.measure}}</h3>
+                            
                         </div>
 
                         <div class="availability">
@@ -66,16 +67,40 @@
                     <p>
                         {{productData.product_description}} {{productData.product_availability}}
                     </p>
-                    <p>
-                      <input [(ngModel)]="quantity" name="quantity" type="number" placeholder="input quantity">
-                    </p>
+                    
+                    <div class="row" >
+                      <form action="" #quantityForm="ngForm">
+                        <div class="row">
+                          <div class="col-md-6">
+                            <div class="form-group">
+                              <label for="exampleFormControlInput1">quantity</label>
+                              <input style="border:solid 1px black" #num="ngModel" class="form-control"  [(ngModel)]="quantity" required name="quantity" type="number" placeholder="quantity" ngModel>
+                              <span *ngIf="num.invalid && num.touched" style="color: red;">Quantity is required</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="form-group">
+                              <label for="exampleFormControlSelect1">Measure</label>
+                              <select  [(ngModel)]="measureUnit" required name="measureUnit" #measure="ngModel"   style="border:solid 1px black" class="form-control" id="exampleFormControlSelect1" ngModel>
+                                <option>Drums</option>
+                                <option>Bags</option>
+                                <option>Kegs</option>
+                              </select>
+                              <span *ngIf="measure.invalid && measure.touched" style="color: red;">Quantity is required</span>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+
+                    </div>
+                    
                 </div>
             </div>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" (click)="addToCart()" class="btn" style="background-color: rgb(245, 129, 30)">Add to Cart</button> 
+          <button type="button" [disabled]="quantityForm.invalid" (click)="addToCart()" class="btn" style="background-color: rgb(245, 129, 30)" (click)="reloadPage()">Add to Cart</button> 
         </div>
       </div>
     </div>
@@ -93,49 +118,45 @@
             </div>
             <div class="modal-body">
                 
-                <form>
+                <form #orderForm="ngForm">
                     <div class="form-row">
                       <div class="col">
-                        <input [(ngModel)]="orderData.customer_firstName" name="customer_firstName" type="text" class="form-control" placeholder="First Name">
+                        <input style="border: solid 1px black;" [(ngModel)]="orderData.customer_firstName" required #firstName="ngModel" name="customer_firstName" type="text" class="form-control" placeholder="First Name" ngModel>
+                        <span *ngIf="firstName.invalid && firstName.touched" style="color: red;">this field is required</span>
                       </div>
                       <div class="col">
-                        <input type="text" [(ngModel)]="orderData.customer_lastName" name="customer_lastName" class="form-control" placeholder="Last Name">
+                        <input style="border: solid 1px black;" type="text" [(ngModel)]="orderData.customer_lastName" required #lastName="ngModel" name="customer_lastName" class="form-control" placeholder="Last Name" ngModel>
+                        <span *ngIf="lastName.invalid && lastName.touched" style="color: red;">this field is required</span>
                       </div>
                     </div>
 
-                    <div class="form-row">
+                    <div class="form-row mt-2">
                       <div class="col">
-                        <input [(ngModel)]="orderData.customer_email" name="customer_email" type="text" class="form-control" placeholder="Email">
+                        <input style="border: solid 1px black;" [(ngModel)]="orderData.customer_email" required #email="ngModel" email name="customer_email" type="text" class="form-control" placeholder="Email" ngModel>
+                        <span *ngIf="email.invalid && email.touched" style="color: red;">Please enter a valid email</span>
                       </div>
                       <div class="col">
-                        <input type="text" [(ngModel)]="orderData.customer_address" name="customer_address" class="form-control" placeholder="Address">
+                        <input style="border: solid 1px black;" type="text" [(ngModel)]="orderData.customer_address" reguire #address="ngModel" name="customer_address" class="form-control" placeholder="Address" ngModel>
+                        <span *ngIf="address.invalid && address.touched" style="color: red;">this field is required</span>
                       </div>
                     </div>
                     <br>
                     <div class="form-row">
                         <div class="col">
-                          <input type="text" [(ngModel)]="orderData.customer_phone" name="customer_phone" class="form-control" placeholder="Phone Number">
+                          <input style="border: solid 1px black;" type="text" [(ngModel)]="orderData.customer_phone" required #phone="ngModel" minlength="14" maxlength="14" name="customer_phone" class="form-control" placeholder="Phone Number" ngModel>
+                          <span *ngIf="phone.invalid && phone.touched" style="color: red;">Please enter a valid phone number (include country code)</span>
                         </div>
                         
                       </div>
                       <br>
                       <div class="form-row">
                         
-                        <div class="col">
-                            <select style="border: 1px solid black;" [(ngModel)]="orderData.measure" name="measure" class="form-control" id="measure" placeholder="measure">
-                              <option>Drum</option>
-                              <option>Bag</option>
-                              <option>Keg</option>
-                              
-                            </select>
-                        </div>
-                        
                       </div>
                   </form>
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-              <button type="button" (click)="order(productData.products_name)" class="btn " style="background-color: rgb(245, 129, 30);">Order</button>
+              <button type="button" (click)="order()" class="btn " style="background-color: rgb(245, 129, 30);">Order</button>
             </div>
           </div>
         </div>
@@ -291,12 +312,10 @@
                                        <div class="widget p-a20">
                                             <div class="widget_social_inks">
                                                 <ul class="social-icons social-square social-darkest social-md">
-                                                    <li><a href="javascript:void(0);" class="fa fa-facebook"></a></li>
-                                                    <li><a href="javascript:void(0);" class="fa fa-twitter"></a></li>
-                                                    <li><a href="javascript:void(0);" class="fa fa-linkedin"></a></li>
-                                                    <li><a href="javascript:void(0);" class="fa fa-rss"></a></li>
-                                                    <li><a href="javascript:void(0);" class="fa fa-youtube"></a></li>
-                                                    <li><a href="javascript:void(0);" class="fa fa-instagram"></a></li>
+                                                  <li><a href="https://www.instagram.com/nagodeindustries/" target="_blank" class="fa fa-instagram"></a></li>
+                                                  <li><a href="/" class="fa fa-facebook"></a></li>
+                                                  <li><a href="https://twitter.com/home" target="_blank" class="fa fa-twitter"></a></li>
+                                                  <li><a href="/" class="fa fa-linkedin"></a></li>
                                                 </ul>
                                             </div>
                                         </div>                                          

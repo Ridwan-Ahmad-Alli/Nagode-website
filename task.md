@@ -1,6 +1,14 @@
 1. change category
 2. 
 
+TASK on the career page
+1. add it to route
+2. design the page
+3. design the form
+4. write the functions it will be using 
+5. bind the forms
+6. send data to the db 
+
 Category 
 Adhesive 
 Bevarages
