@@ -1,3 +1,48 @@
+  <!-- Modal -->
+  <!-- <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Product Details</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <div class="row">
+               
+                    <div class="card" *ngFor="let row of cartProducts">
+                      <div class="card-body d-flex justify-content-between">
+                        <div class="image">
+                            <img src="/assets/images/products/pic-1.jpg" width="80px" alt="">
+                        </div>
+
+                        <div class="name ">
+                            <h3>{{row.products_name}}</h3>
+                        </div>
+
+                        <div class="quantity">
+                            <h3>{{row.quantity}}</h3>
+                        </div>
+
+                        <div class="availability">
+                            <h3>{{row.product_availability}}</h3>
+                        </div>
+                      </div>
+                    </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn" data-dismiss="modal"  data-toggle="modal" data-target="#orderModal" style="background-color: rgb(245, 129, 30)">Order</button> 
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+
         <!-- HEADER START -->
         <header class="site-header header-style-2 mobile-sider-drawer-menu">
       
@@ -18,12 +63,11 @@
                                 </ul> 
                 
                                 <ul class="social-icons">
-                                    <li><a href="javascript:void(0);" class="fa fa-google"></a></li>
-                                    <li><a href="javascript:void(0);" class="fa fa-rss"></a></li>
-                                    <li><a href="javascript:void(0);" class="fa fa-facebook"></a></li>
-                                    <li><a href="javascript:void(0);" class="fa fa-twitter"></a></li>
-                                    <li><a href="javascript:void(0);" class="fa fa-linkedin"></a></li>
-                                </ul> 
+                                    <li><a href="https://www.instagram.com/nagodeindustries/" target="_blank" class="fa fa-instagram"></a></li>
+                                    <li><a href="/" class="fa fa-facebook"></a></li>
+                                    <li><a href="https://twitter.com/home" target="_blank" class="fa fa-twitter"></a></li>
+                                    <li><a href="/" class="fa fa-linkedin"></a></li>
+                                </ul>  
                                                                           
                             </div>
                         </div>
@@ -53,11 +97,14 @@
                                                        
                             <div class="extra-nav header-2-nav">
                                 <div class="extra-cell">
-                                    <div class="header-search">
-                                        <a href="javascript:void(0);" class="header-search-icon"><i class="fa fa-search"></i></a>
-                                    </div>                                
+                                    <!-- <div class="header-search">
+                                        <a href="" class="header-search-icon"><i class="fa fa-cart-plus"></i></a>
+                                    </div>                                 -->
                                     <div class="header-nav-request">
-                                        <a href="#" class="contact-slide-show">Request a Quote <i class="fa fa-angle-right"></i></a>
+                                        <a class="contact-slide-show" style="font-size: 14px;">Contact us</a>
+                                    </div>
+                                    <div class="header-nav-request" style="border-right: solid 1px black;" >
+                                        <a class="" data-toggle="modal" data-target="#cartModal" style="height: 37px;"><i class="fa fa-cart-plus "></i></a>
                                     </div>
                                 
                                 </div>
@@ -104,7 +151,10 @@
                             </li>                                   
                             <li>
                                 <a class="btn" (click)="careers()" >Careers</a>
-                           </li>                                   
+                           </li>  
+                           <li>
+                            <a class="btn" (click)="contacts()" >Contact</a>
+                            </li>                                 
                             <li>
                                 <a class="btn" (click)="blog()">News & Blog</a>
                             </li>                                                                
