@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+
+@font-face {
+    font-family: GothamBook;
+    src: url(assets/fonts/GothamBook.ttf);
+}
+
+body{
+    font-family: GothamBook;
+    font-size: 18px;
+}

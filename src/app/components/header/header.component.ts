@@ -9,6 +9,7 @@ import { ServerReequestService } from 'src/app/services/server-reequest.service'
 })
 export class HeaderComponent implements OnInit {
 
+  cartProducts:any;
   overviewLink: any = "active";
   afriglobalLink: any;
   businessApproachLink: any;
@@ -26,9 +27,33 @@ export class HeaderComponent implements OnInit {
     "message": ""
   }
 
+  productData = {
+    "product_id": "",
+    "products_name": "",
+    "product_price": "",
+    "product_category": "",
+    "product_description": "",
+    "product_availability": "",
+    "featured": "",
+    "quantity": "",
+    "measure": ""
+  }
+
+  orderData:any = {
+    "customer_firstName": "",
+    "customer_lastName": "",
+    "customer_email": "",
+    "customer_address": "",
+    "customer_phone": "",
+    "product": "",
+    "quantity": "",
+    "measure": "",
+  }
+
   constructor(private router: Router, private api: ServerReequestService) { }
 
   ngOnInit(): void {
+    this.getCartProducts()
   }
 
   public about(){
@@ -188,6 +213,30 @@ export class HeaderComponent implements OnInit {
 
   public twiter(url: string){
     window.open(url, "_blank");
+}
+
+getCartProducts(){
+  var cartItems = JSON.parse(localStorage.getItem("nagodeCart") as string)
+  this.cartProducts = cartItems
+  console.log(this.cartProducts)
+}
+
+order(){
+  for(let product of this.cartProducts){
+    this.orderData.product = product.product_id
+    this.orderData.quantity = product.quantity
+    this.orderData.measure = product.measure
+    console.log(this.orderData)
+    this.api.post("orders/create-order", this.orderData).subscribe(
+      res=>{console.log(res)},
+      err=>console.log()
+    )
+    
+  }
+  alert("Order successful")
+    localStorage.removeItem("nagodeCart")
+    location.reload()
+  
 }
 
  
