@@ -37,6 +37,7 @@ export class AppComponent {
     
     alert("qoute successful")
     this.clearContactData()
+    location.reload()
   }
 
 
