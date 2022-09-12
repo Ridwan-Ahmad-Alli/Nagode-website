@@ -1,9 +1,8 @@
-  <!-- Modal -->
-  <!-- <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Product Details</h5>
+          <h5 class="modal-title" id="exampleModalLabel">Cart</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -23,7 +22,8 @@
                         </div>
 
                         <div class="quantity">
-                            <h3>{{row.quantity}}</h3>
+                            <h3>{{row.quantity}} {{row.measure}}</h3>
+                            
                         </div>
 
                         <div class="availability">
@@ -36,11 +36,11 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" class="btn" data-dismiss="modal"  data-toggle="modal" data-target="#orderModal" style="background-color: rgb(245, 129, 30)">Order</button> 
+          <button type="button" class="btn" data-dismiss="modal"  data-toggle="modal" data-target="#orderModal" style="background-color: rgb(245, 129, 30);">Order</button> 
         </div>
       </div>
     </div>
-  </div> -->
+  </div>
 
 
         <!-- HEADER START -->
@@ -101,10 +101,10 @@
                                         <a href="" class="header-search-icon"><i class="fa fa-cart-plus"></i></a>
                                     </div>                                 -->
                                     <div class="header-nav-request">
-                                        <a class="contact-slide-show" style="font-size: 14px;">Contact us</a>
+                                        <a class=" btn contact-slide-show" style="font-size: 14px;">Contact Us</a>
                                     </div>
                                     <div class="header-nav-request" style="border-right: solid 1px black;" >
-                                        <a class="" data-toggle="modal" data-target="#cartModal" style="height: 37px;"><i class="fa fa-cart-plus "></i></a>
+                                        <a class="btn" data-toggle="modal" data-target="#cartModal" style="height: 39px;"><i class="fa fa-cart-plus "></i></a>
                                     </div>
                                 
                                 </div>
