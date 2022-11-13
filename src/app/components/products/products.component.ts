@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ServerReequestService } from 'src/app/services/server-reequest.service';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 
 
 @Component({
@@ -9,10 +11,14 @@ import { ServerReequestService } from 'src/app/services/server-reequest.service'
 })
 export class ProductsComponent implements OnInit {
 
+  faChevronRight = faChevronRight;
+  faChevronLeft = faChevronLeft;
   products:any;
   prods:any;
   start = 0;
-  end = 10;
+  empty = [];
+ 
+
   cartProducts:any;
   
 
@@ -30,13 +36,13 @@ export class ProductsComponent implements OnInit {
   cat12 ="Leather"
   cat13 ="Lubricant"
   cat14 ="Mining"
-  cat15 ="Oil Field"
+  cat15 ="Oilfield& Lube"
   cat16 ="Paints"
   cat17 ="Pharma"
   cat18 ="Plastic"
-  cat19 ="Pu"
+  cat19 ="PU"
   cat20 ="Rigid"
-  cat21 ="Textile"
+  cat21 ="Trade"
   cat22 ="Water Treatment"
 
   direction = "";
@@ -75,25 +81,70 @@ export class ProductsComponent implements OnInit {
     this.getCartProducts()
   }
 
+  // this code get the product in 20s from the server
   public getProducts(){
-    console.log("hello am working")
-    this.api.get("products/all-products").subscribe(
+    let range = {"start": this.start, "end": 20}
+    this.api.post("products/paginated-products", range).subscribe(
       res=>{ this.prods= res;
-            this.products = this.prods.slice(this.start, this.end);
+            this.products = this.prods;
             console.log(this.products);
+            this.start = this.start + 20;
+            console.log(this.start)
+      },
+      err=>{console.log(err)}
+    )
+    
+  }
+
+
+// this code gets the next 20 product
+  public getNextProducts(num:number){
+    let range = {"start": this.start, "end": this.start + num}
+    this.api.post("products/paginated-products", range).subscribe(
+      res=>{ this.prods= res;
+            this.products = this.prods;
+            console.log(this.products);
+            this.start = this.start + num;
+            console.log(this.start)
+      },
+      err=>{console.log(err)}
+    )
+
+
+  }
+
+
+// this code get the previous 20 products
+  public getPreviousProducts(num:number){
+    let range = {"start": this.start - num, "end": this.start }
+    this.api.post("products/paginated-products", range).subscribe(
+      res=>{ this.prods= res;
+            this.products = this.prods;
+            console.log(this.products);
+            this.start = this.start - num;
+            console.log(this.start)
       },
       err=>{console.log(err)}
     )
   }
 
 
-
-  public filter(data:any){
-    this.filterData = data;
+  // this code filter through all categories
+  public filter(cat:any){
+    let category = {"category": cat}
+    this.api.post("products/product-filter", category).subscribe(
+      res=>{ this.prods= res;
+            this.products = this.prods;
+            console.log(this.products);
+            console.log(this.products.length)
+      },
+      err=>{console.log(err)}
+    )
+    
   }
 
 
-
+// this code manages the orders
 order(){
   for(let product of this.cartProducts){
     this.orderData.product = product.product_id
@@ -112,6 +163,7 @@ order(){
   
 }
 
+// this code gives the view product data
   viewProduct(row:any){
     this.productData.products_name = row.products_name;
     this.productData.product_category = row.product_category;
@@ -123,6 +175,7 @@ order(){
   }
 
 
+  // this code empty the order saved on the local storage once the places his order
   clearOrderData(){
     this.orderData.customer_name = "";
     this.orderData.customer_email = "";
@@ -134,6 +187,8 @@ order(){
 
   church = {"me": "you", "we": "us"}
 
+
+  // this code add products to cart
   addToCart(){
     this.productData.quantity = this.quantity
     this.productData.measure = this.measureUnit
@@ -167,11 +222,14 @@ order(){
 
 }
 
+// this code get products from cart to display to user
 getCartProducts(){
   var cartItems = JSON.parse(localStorage.getItem("nagodeCart") as string)
   this.cartProducts = cartItems
   console.log(this.cartProducts)
 }
+
+
 
 reloadPage(){
   location.reload()

@@ -16,3 +16,28 @@
     width: 100%;
     margin-bottom: 5px;
 }
+
+
+.pagination {
+    width: 100%;
+    gap: 5px;
+}
+
+.pagination-button {
+    background-color: rgba(233, 77, 10, 0.8);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3px;
+}
+
+.pagination-button:hover {
+    background-color: rgba(233, 77, 10, 0.2);
+    color: rgba(233, 77, 10, 1);
+    width: 47px;
+    height: 47px;
+}
