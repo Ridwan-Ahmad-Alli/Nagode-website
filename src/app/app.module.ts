@@ -23,6 +23,7 @@ import { FormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { BlogDetailComponent } from './components/blog-detail/blog-detail.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -51,7 +52,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     InfiniteScrollModule ,
     FormsModule,
     Ng2SearchPipeModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    BrowserAnimationsModule
     
   ],
   providers: [],

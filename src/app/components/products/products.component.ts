@@ -56,6 +56,7 @@ export class ProductsComponent implements OnInit {
       "product_category": "",
       "product_description": "",
       "product_availability": "",
+      "image_name": "",
       "featured": "",
       "quantity": "",
       "measure": ""
@@ -171,6 +172,7 @@ order(){
     this.productData.product_availability = row.product_availability;
     this.productData.product_price = row.product_price;
     this.productData.product_id = row.product_id;
+    this.productData.image_name = row.image_name;
     this.productData.featured = row.featured;
   }
 

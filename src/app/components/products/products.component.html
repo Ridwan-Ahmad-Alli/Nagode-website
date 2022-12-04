@@ -59,7 +59,7 @@
           <div class="container">
             <div class="row">
                 <div class="col-md-6 d-flex justify-content-center">
-                    <img src="/assets/images/products/pic-1.jpg" alt="">
+                    <img src="/assets/images/products/{{productData.image_name}}.png" alt="">
                 </div>
                 <div class="col-md-6">
                     <span style="color: grey;">{{productData.product_availability}}</span>
@@ -293,7 +293,7 @@
                                     <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products |filter:filterData">
                                         <div class="wt-box wt-product-box block-shadow  overflow-hide" *ngIf="start != 0">
                                             <div class="wt-thum-bx wt-img-overlay1 wt-img-effect zoom">
-                                                <img src="/assets/images/products/pic-1.jpg" alt="">
+                                                <img src="/assets/images/products/{{row.image_name}}.png" alt="">
                                                 <div class="overlay-bx">
                                                     <div class="overlay-icon">
                                                         <a class="btn "data-toggle="modal" data-target="#exampleModal" href="javascript:void(0);">
@@ -307,6 +307,7 @@
                                                  <div class="p-a20 bg-white">
                                                     <h3 class="wt-title">
                                                         <a href="/assets/product-detail.html"> {{row.products_name}}</a>
+                                                        {{row.image_name}}
                                                     </h3>
                                                     <span>{{row.product_category}}</span>
 
