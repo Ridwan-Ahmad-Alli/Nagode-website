@@ -23,15 +23,25 @@ export class ProductsComponent implements OnInit {
   cartProducts:any;
   
 
-  cat1 = "Oilfield& Lube" 
-  cat2 = "Paints"
+  // cat1 = "Oilfield& Lube" 
+  // cat2 = "Paints"
+  // cat3 ="ETHANOL"
+  // cat4 ="Food"
+  // cat5 = "Trade"
+  // cat6 = "CONSTRUCTION"
+  // cat7 = "Cosmetics"
+  // cat8 ="PU"
+  // cat9 ="Rigid"
+
+  cat1 = "OILFIELD & LUBE CHEMICALS" 
+  cat2 = "PAINT CHEMICALS"
   cat3 ="ETHANOL"
-  cat4 ="Food"
+  cat4 ="FOOD CHEMICALS"
   cat5 = "Trade"
-  cat6 = "CONSTRUCTION"
-  cat7 = "Cosmetics"
-  cat8 ="PU"
-  cat9 ="Rigid"
+  cat6 = "CONSTRUCTION CHEMICALS"
+  cat7 = "COSMETICS CHEMICALS"
+  cat8 ="PU CHEMICALS"
+  cat9 ="RIGID FOAM CHEMICALS"
 
 
   direction = "";
