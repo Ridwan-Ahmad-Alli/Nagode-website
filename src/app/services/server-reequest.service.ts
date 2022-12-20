@@ -6,8 +6,8 @@ import {HttpClient, HttpClientModule} from '@angular/common/http'
 })
 export class ServerReequestService {
 
-  // baseUrl = "https://nagode-backend.herokuapp.com/"
-  baseUrl = "http://127.0.0.1:5000/"
+  baseUrl = "https://api.nagode.com/mypythonapp/"
+  // baseUrl = "http://127.0.0.1:5000/"
   constructor(private http: HttpClient) { }
 
   public get(url:any){

@@ -13,6 +13,7 @@ export class ProductsComponent implements OnInit {
 
   faChevronRight = faChevronRight;
   faChevronLeft = faChevronLeft;
+  subCat: boolean = false;
   products:any;
   prods:any;
   start = 0;
@@ -22,28 +23,16 @@ export class ProductsComponent implements OnInit {
   cartProducts:any;
   
 
-  cat1 = "Adhesive" 
-  cat2 = "Bevarages"
-  cat3 ="Construction"
-  cat4 ="Cosmetics"
-  cat5 ="Detergent"
-  cat6 ="Ethanol"
-  cat7 ="Industrial Gas"
-  cat8 ="Industrial Solvent"
-  cat9 ="Food"
-  cat10 ="Glass"
-  cat11 ="Ink"
-  cat12 ="Leather"
-  cat13 ="Lubricant"
-  cat14 ="Mining"
-  cat15 ="Oilfield& Lube"
-  cat16 ="Paints"
-  cat17 ="Pharma"
-  cat18 ="Plastic"
-  cat19 ="PU"
-  cat20 ="Rigid"
-  cat21 ="Trade"
-  cat22 ="Water Treatment"
+  cat1 = "Oilfield& Lube" 
+  cat2 = "Paints"
+  cat3 ="ETHANOL"
+  cat4 ="Food"
+  cat5 = "Trade"
+  cat6 = "CONSTRUCTION"
+  cat7 = "Cosmetics"
+  cat8 ="PU"
+  cat9 ="Rigid"
+
 
   direction = "";
     filterData: any;
@@ -80,6 +69,11 @@ export class ProductsComponent implements OnInit {
     
     this.getProducts()
     this.getCartProducts()
+  }
+
+  // this code display subcategory in the category list
+  isSubcategory(){
+    this.subCat = !this.subCat
   }
 
   // this code get the product in 20s from the server

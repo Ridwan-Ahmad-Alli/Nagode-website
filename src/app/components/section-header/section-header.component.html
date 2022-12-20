@@ -45,143 +45,143 @@
 <!-- cart modal end -->
 
 
-        <!-- HEADER START -->
-        <header class="site-header header-style-2 mobile-sider-drawer-menu">
-      
-            <div class="top-bar site-bg-secondry">
-                <div class="container">
+    <!-- HEADER START -->
+    <header class="site-header header-style-2 mobile-sider-drawer-menu">
 
-                        <div class="d-flex justify-content-between">
-                            <div class="wt-topbar-left d-flex flex-wrap align-content-start">
-                                <ul class="wt-topbar-info e-p-bx text-white">
-                                    <li><span> Monday - Friday</span><span>9AM -5PM</span></li>
-                                </ul>
-                            </div>
-                            
-                            <div class="wt-topbar-right d-flex flex-wrap align-content-center">
-                                <ul class="wt-topbar-info-2 e-p-bx text-white">
-                                    <li><i class="fa fa-phone"></i>+2349071710010</li>
-                                    <li><i class="fa fa-envelope"></i>info@nagode.com</li>
-                                </ul> 
-                
-                                <ul class="social-icons">
-                                    <li><a href="https://www.instagram.com/nagodeindustries/" target="_blank" class="fa fa-instagram"></a></li>
-                                    <li><a href="/" class="fa fa-facebook"></a></li>
-                                    <li><a href="https://twitter.com/home" target="_blank" class="fa fa-twitter"></a></li>
-                                    <li><a href="/" class="fa fa-linkedin"></a></li>
-                                </ul>  
-                                                                          
-                            </div>
+        <div class="top-bar site-bg-secondry">
+            <div class="container">
+
+                    <div class="d-flex justify-content-between">
+                        <div class="wt-topbar-left d-flex flex-wrap align-content-start">
+                            <ul class="wt-topbar-info e-p-bx text-white">
+                                <li><span> Monday - Friday</span><span>9AM -5PM</span></li>
+                            </ul>
                         </div>
+                        
+                        <div class="wt-topbar-right d-flex flex-wrap align-content-center">
+                            <ul class="wt-topbar-info-2 e-p-bx text-white">
+                                <li><i class="fa fa-phone"></i>+2349071710010</li>
+                                <li><i class="fa fa-envelope"></i>info@nagode.com</li>
+                            </ul> 
+            
+                            <ul class="social-icons">
+                                <li><a href="https://www.instagram.com/nagodeindustries/" target="_blank" class="fa fa-instagram"></a></li>
+                                <li><a href="/" class="fa fa-facebook"></a></li>
+                                <li><a href="https://twitter.com/home" target="_blank" class="fa fa-twitter"></a></li>
+                                <li><a href="/" class="fa fa-linkedin"></a></li>
+                            </ul>  
+                                                                        
+                        </div>
+                    </div>
+
+            </div>
+        </div>  
+                    
+        <div class="sticky-header main-bar-wraper  navbar-expand-lg">
+            <div class="main-bar">                       
+                    <div class="container clearfix"> 
+                    
+                        <div class="logo-header">
+                            <div class="logo-header-inner logo-header-one">
+                                <a href="index-2.html">
+                                <img src="images/logo-dark.png" alt="" />
+                                </a>
+                            </div>
+                        </div>  
+                        
+                        <!-- NAV Toggle Button -->
+                        <button id="mobile-side-drawer" data-target=".header-nav" data-toggle="collapse" type="button" class="navbar-toggler collapsed">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar icon-bar-first"></span>
+                            <span class="icon-bar icon-bar-two"></span>
+                            <span class="icon-bar icon-bar-three"></span>
+                        </button> 
+                                                    
+                        <div class="extra-nav header-2-nav">
+                            <div class="extra-cell">
+                                <!-- <div class="header-search">
+                                    <a href="" class="header-search-icon"><i class="fa fa-cart-plus"></i></a>
+                                </div>                                 -->
+                                <div class="header-nav-request">
+                                    <a class=" btn contact-slide-show" style="font-size: 14px;">Contact Us</a>
+                                </div>
+                                <div class="header-nav-request" style="border-right: solid 1px black;" >
+                                    <a class="btn" data-toggle="modal" data-target="#cartModal" style="height: 39px;"><i class="fa fa-cart-plus "></i></a>
+                                </div>
+                            
+                            </div>
+                                
+                            </div>                                                                       
+
+                            
+                <!-- MAIN Vav -->
+                <div class="nav-animation header-nav navbar-collapse collapse d-flex justify-content-center">
+            
+                    <ul class=" nav navbar-nav">
+                        <li>
+                            <a href="/"  >Home</a>
+                        </li>
+                        
+                        <li><a class="btn" (click)="about()">Who We Are</a>
+                            <ul class="sub-menu">
+                                <li><a class="btn" (click)="about()">Overview</a></li>                                        
+                                <li><a class="btn" (click)="visionValues()">Vision & Values</a></li>
+                                <li><a class="btn" (click)="businessApproach()">Business Approach</a></li>
+                                <li><a class="btn" (click)="nationalFootprint()">National Footprints</a></li>
+                                <li><a class="btn" (click)="certificates()">Certificates</a></li>
+                                <li><a class="btn" (click)="qualityAssurance()">Quality Assurance</a></li>
+                                <li><a class="btn" (click)="recognitionAwards()">Recognition and Awards</a></li>
+                                <li><a class="btn" (click)="responsibilities()">Cooperate Social Responsibilities</a></li>
+                                <li><a class="btn" (click)="afriglobal()">Afriglobal group</a></li>
+                            </ul>                                
+                        </li>                                    
+                        <li>
+                            <a class="btn" (click)="products()">Products</a>
+                        </li>
+                        <li><a class="btn" (click)="businessModel()">Business Units and model</a>
+                            <ul class="sub-menu">
+                                <li><a class="btn" (click)="businessUnits()">Business Units</a></li>                                        
+                                <li><a class="btn" (click)="businessModel()">Business Model</a></li>
+                            </ul>                                
+                        </li>
+                        <li>
+                            <a class="btn" (click)="affiliates()">Affiliates</a>
+                            <ul class="sub-menu">
+                                <li><a class="btn" (click)="affiliates()">Our Customers</a></li>
+                                <li><a class="btn" (click)="suppliers()">Our Suppliers</a></li>
+                            </ul>
+                        </li>                                   
+                        <li>
+                            <a class="btn" (click)="careers()" >Careers</a>
+                        </li>  
+                        <li>
+                        <a class="btn" (click)="contacts()" >Contact</a>
+                        </li>                                 
+                        <li>
+                            <a class="btn" (click)="blog()">News & Blog</a>
+                        </li>                                                                
+
+                    
+                    </ul>
 
                 </div>
-            </div>  
-                       
-           <div class="sticky-header main-bar-wraper  navbar-expand-lg">
-                <div class="main-bar">                       
-                       <div class="container clearfix"> 
-                       
-                            <div class="logo-header">
-                                <div class="logo-header-inner logo-header-one">
-                                    <a href="index-2.html">
-                                    <img src="images/logo-dark.png" alt="" />
-                                    </a>
-                                </div>
-                            </div>  
-                            
-                            <!-- NAV Toggle Button -->
-                            <button id="mobile-side-drawer" data-target=".header-nav" data-toggle="collapse" type="button" class="navbar-toggler collapsed">
-                                <span class="sr-only">Toggle navigation</span>
-                                <span class="icon-bar icon-bar-first"></span>
-                                <span class="icon-bar icon-bar-two"></span>
-                                <span class="icon-bar icon-bar-three"></span>
-                            </button> 
-                                                       
-                            <div class="extra-nav header-2-nav">
-                                <div class="extra-cell">
-                                    <!-- <div class="header-search">
-                                        <a href="" class="header-search-icon"><i class="fa fa-cart-plus"></i></a>
-                                    </div>                                 -->
-                                    <div class="header-nav-request">
-                                        <a class=" btn contact-slide-show" style="font-size: 14px;">Contact Us</a>
-                                    </div>
-                                    <div class="header-nav-request" style="border-right: solid 1px black;" >
-                                        <a class="btn" data-toggle="modal" data-target="#cartModal" style="height: 39px;"><i class="fa fa-cart-plus "></i></a>
-                                    </div>
-                                
-                                </div>
-                                 
-                             </div>                                                                       
-
-                             
-                    <!-- MAIN Vav -->
-                    <div class="nav-animation header-nav navbar-collapse collapse d-flex justify-content-center">
-                
-                        <ul class=" nav navbar-nav">
-                            <li>
-                                <a href="/"  >Home</a>
-                            </li>
-                            
-                            <li><a class="btn" (click)="about()">Who We Are</a>
-                                <ul class="sub-menu">
-                                    <li><a class="btn" (click)="about()">Overview</a></li>                                        
-                                    <li><a class="btn" (click)="visionValues()">Vision & Values</a></li>
-                                    <li><a class="btn" (click)="businessApproach()">Business Approach</a></li>
-                                    <li><a class="btn" (click)="nationalFootprint()">National Footprints</a></li>
-                                    <li><a class="btn" (click)="certificates()">Certificates</a></li>
-                                    <li><a class="btn" (click)="qualityAssurance()">Quality Assurance</a></li>
-                                    <li><a class="btn" (click)="recognitionAwards()">Recognition and Awards</a></li>
-                                    <li><a class="btn" (click)="responsibilities()">Cooperate Social Responsibilities</a></li>
-                                    <li><a class="btn" (click)="afriglobal()">Afriglobal group</a></li>
-                                </ul>                                
-                            </li>                                    
-                            <li>
-                                <a class="btn" (click)="products()">Products</a>
-                            </li>
-                            <li><a class="btn" (click)="businessModel()">Business Units and model</a>
-                                <ul class="sub-menu">
-                                    <li><a class="btn" (click)="businessUnits()">Business Units</a></li>                                        
-                                    <li><a class="btn" (click)="businessModel()">Business Model</a></li>
-                                </ul>                                
-                           </li>
-                            <li>
-                                <a class="btn" (click)="affiliates()">Affiliates</a>
-                                <ul class="sub-menu">
-                                    <li><a class="btn" (click)="affiliates()">Our Customers</a></li>
-                                    <li><a class="btn" (click)="suppliers()">Our Suppliers</a></li>
-                                </ul>
-                            </li>                                   
-                            <li>
-                                <a class="btn" (click)="careers()" >Careers</a>
-                           </li>  
-                           <li>
-                            <a class="btn" (click)="contacts()" >Contact</a>
-                            </li>                                 
-                            <li>
-                                <a class="btn" (click)="blog()">News & Blog</a>
-                            </li>                                                                
-
-                       
-                        </ul>
-
-                    </div>
-                        
-                            <!-- SITE Search -->
-                            <div id="search-toggle-block">
-                                <div id="search"> 
-                                    <form role="search" id="searchform" action="https://thewebmax.com/search" method="get" class="radius-xl">
-                                        <div class="input-group">
-                                            <input class="form-control" value="" name="q" type="search" placeholder="Type to search"/>
-                                            <span class="input-group-append"><button type="button" class="search-btn"><i class="fa fa-search"></i></button></span>
-                                        </div>   
-                                    </form>
-                                </div>
-                            </div>                                
-                            
-                        </div>    
-                    </div>
                     
-            </div>
-            
-        </header>
-        <!-- HEADER END -->
+                        <!-- SITE Search -->
+                        <div id="search-toggle-block">
+                            <div id="search"> 
+                                <form role="search" id="searchform" action="https://thewebmax.com/search" method="get" class="radius-xl">
+                                    <div class="input-group">
+                                        <input class="form-control" value="" name="q" type="search" placeholder="Type to search"/>
+                                        <span class="input-group-append"><button type="button" class="search-btn"><i class="fa fa-search"></i></button></span>
+                                    </div>   
+                                </form>
+                            </div>
+                        </div>                                
+                        
+                    </div>    
+                </div>
+                
+        </div>
+        
+    </header>
+    <!-- HEADER END -->
