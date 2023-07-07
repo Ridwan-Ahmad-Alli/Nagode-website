@@ -19,6 +19,8 @@ export class SectionHeaderComponent implements OnInit {
   qualiityLink: any;
   cartProducts:any;
 
+  sidenav:boolean=false;
+
   constructor(private router: Router) { }
 
   ngOnInit(): void {
@@ -138,6 +140,10 @@ export class SectionHeaderComponent implements OnInit {
     this.vision="non-active"
     this.qualiityLink="active"
     this.router.navigateByUrl('/who-we-are/quality-assurance')
+  }
+
+  public home(){
+    this.router.navigateByUrl('/home')
   }
 
   public about(){
