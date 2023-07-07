@@ -1,13 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AffiliatesComponent } from './components/affiliates/affiliates.component';
-import { BlogComponent } from './components/blog/blog.component';
-import { BusinessModelComponent } from './components/business-model/business-model.component';
-import { BusinessUnitsModelComponent } from './components/business-units-model/business-units-model.component';
 import { CareersComponent } from './components/careers/careers.component';
 import { ContactsComponent } from './components/contacts/contacts.component';
 import { HomeComponent } from './components/home/home.component';
-import { PostDetailComponent } from './components/post-detail/post-detail.component';
 import { ProductsComponent } from './components/products/products.component';
 import { SuppliersComponent } from './components/suppliers/suppliers.component';
 import { AfriglobalGroupComponent } from './who-we-are/components/afriglobal-group/afriglobal-group.component';
@@ -26,13 +22,11 @@ const routes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'affiliates', component: AffiliatesComponent},
   {path: 'products', component: ProductsComponent},
-  {path: 'blog', component: BlogComponent},
-  {path: 'business-units', component: BusinessUnitsModelComponent},
-  {path: 'business-model', component: BusinessModelComponent},
+  {path: '', loadChildren: () => import('./blog/blog.module').then(m =>m.BlogModule)},
+  {path: '', loadChildren: () => import('./business/business.module').then(m =>m.BusinessModule)},
   {path: 'careers', component: CareersComponent},
   {path: 'contact', component: ContactsComponent},
   {path: 'supliers', component: SuppliersComponent},
-  {path: 'post-detail/:id', component: PostDetailComponent},
   {path: 'who-we-are', component: WhoWeAreComponent, children: [
     {path: 'overview', component: OverviewComponent},
     {path: 'afriglobal-group', component: AfriglobalGroupComponent},
