@@ -33,7 +33,7 @@ import { OverviewHeaderComponent } from './components/overview-header/overview-h
   imports: [
     CommonModule,
     RouterModule,
-    AppRoutingModule   
+   
 
   ]
 })

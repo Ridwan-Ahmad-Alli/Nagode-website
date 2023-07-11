@@ -1,12 +1,261 @@
+   
+   <!--Cart Modal -->
+   <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Cart</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <div class="row">
+               
+                    <div class="card" *ngFor="let row of cartProducts">
+                      <div class="card-body d-flex justify-content-between">
+                        <div class="image">
+                            <img src="/assets/images/products/{{row.image_name}}.png" width="80px" alt="">
+                        </div>
+
+                        <div class="name ">
+                            <h3>{{row.products_name}}</h3>
+                        </div>
+
+                        <div class="quantity">
+                            <h3>{{row.quantity}} {{row.measure}}</h3>
+                            
+                        </div>
+
+                        <div class="availability">
+                            <h3>{{row.product_availability}}</h3>
+                        </div>
+                      </div>
+                    </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn" data-dismiss="modal"  data-toggle="modal" data-target="#orderModal" style="background-color: rgb(245, 129, 30)">Order</button> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- order modal start -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="exampleModalLabel">Order</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          
+          <form #orderForm="ngForm">
+              <div class="form-row">
+                <div class="col">
+                  <input style="border: solid 1px black;" [(ngModel)]="orderData.customer_firstName" required #firstName="ngModel" name="customer_firstName" type="text" class="form-control" placeholder="First Name" ngModel>
+                  <span *ngIf="firstName.invalid && firstName.touched" style="color: red;">this field is required</span>
+                </div>
+                <div class="col">
+                  <input style="border: solid 1px black;" type="text" [(ngModel)]="orderData.customer_lastName" required #lastName="ngModel" name="customer_lastName" class="form-control" placeholder="Last Name" ngModel>
+                  <span *ngIf="lastName.invalid && lastName.touched" style="color: red;">this field is required</span>
+                </div>
+              </div>
+
+              <div class="form-row mt-2">
+                <div class="col">
+                  <input style="border: solid 1px black;" [(ngModel)]="orderData.customer_email" required #email="ngModel" email name="customer_email" type="text" class="form-control" placeholder="Email" ngModel>
+                  <span *ngIf="email.invalid && email.touched" style="color: red;">Please enter a valid email</span>
+                </div>
+                <div class="col">
+                  <input style="border: solid 1px black;" type="text" [(ngModel)]="orderData.customer_address" reguire #address="ngModel" name="customer_address" class="form-control" placeholder="Address" ngModel>
+                  <span *ngIf="address.invalid && address.touched" style="color: red;">this field is required</span>
+                </div>
+              </div>
+              <br>
+              <div class="form-row">
+                  <div class="col">
+                    <input style="border: solid 1px black;" type="text" [(ngModel)]="orderData.customer_phone" required #phone="ngModel" minlength="14" maxlength="14" name="customer_phone" class="form-control" placeholder="Phone Number" ngModel>
+                    <span *ngIf="phone.invalid && phone.touched" style="color: red;">Please enter a valid phone number (include country code)</span>
+                  </div>
+                  
+                </div>
+                <br>
+                <div class="form-row">
+                  
+                </div>
+            </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" (click)="order()" class="btn " style="background-color: rgb(245, 129, 30);">Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- order modal end -->
+
+<header class="site-header header-style-4 mobile-sider-drawer-menu wide-navigation">
+  
+    <div class="top-bar">
+        <div class="container">
+
+                <div class="d-flex justify-content-between">
+                    <div class="wt-topbar-left d-flex flex-wrap align-content-start">
+                        <ul class="wt-topbar-info e-p-bx text-white">
+                            <li><span> Monday - Friday</span><span>8:30AM -5PM</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="wt-topbar-right d-flex flex-wrap align-content-center">
+                        <ul class="wt-topbar-info-2 e-p-bx text-white">
+                            <li><i class="fa fa-phone"></i>+2349071710010</li>
+                            <li><i class="fa fa-envelope"></i>info@nagode.com</li>
+                        </ul> 
+        
+                        <ul class="social-icons">
+                            <li><a href="https://www.instagram.com/nagodeindustries/" target="_blank" class="fa fa-instagram"></a></li>
+                            <li><a href="/" class="fa fa-facebook"></a></li>
+                            <li><a href="https://twitter.com/home" target="_blank" class="fa fa-twitter"></a></li>
+                            <li><a href="/" class="fa fa-linkedin"></a></li>
+                        </ul> 
+                                                                  
+                    </div>
+                </div>
+
+        </div>
+    </div>  
+               
+   <div class="sticky-header main-bar-wraper  navbar-expand-lg">
+        <div class="main-bar">                       
+               <div class="container clearfix"> 
+               
+                    <div class="logo-header">
+                        <div class="logo-header-inner logo-header-one">
+                            <a routerLink="/home">
+                            <img src="/assets/images/logo-white.png" alt="" />
+                            </a>
+                        </div>
+                    </div>  
+                    
+                    <!-- NAV Toggle Button -->
+                    <button id="mobile-side-drawer" data-target=".header-nav" data-toggle="collapse" type="button" class="navbar-toggler collapsed">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar icon-bar-first"></span>
+                        <span class="icon-bar icon-bar-two"></span>
+                        <span class="icon-bar icon-bar-three"></span>
+                    </button> 
+                                               
+                    <div class="extra-nav header-2-nav">
+                        <div class="extra-cell">
+                            <div class="header-nav-request">
+                                <a class=" btn contact-slide-show">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="24" fill="currentColor" class="bi bi-telephone-outbound-fill" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511zM11 .5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V1.707l-4.146 4.147a.5.5 0 0 1-.708-.708L14.293 1H11.5a.5.5 0 0 1-.5-.5z"/>
+                                      </svg> Contact Us
+                                </a>
+                            </div>
+                            <div class="header-nav-request" style="border-right: solid 1px black;">
+                                <a class="btn" data-toggle="modal" data-target="#cartModal"><i class="fa fa-cart-plus "></i></a>
+                            </div>
+                            
+                        
+                        </div>
+                         
+                     </div>                                                                       
+
+                     
+                    <!-- MAIN Vav -->
+                    <div class="nav-animation header-nav navbar-collapse collapse d-flex justify-content-center">
+                
+                        <ul class=" nav navbar-nav">
+                            <li>
+                                <a class="btn" (click)="home()" >Home</a>
+                            </li>
+                            
+                            <li><a class="btn" (click)="about()">Who We Are</a>
+                                <ul class="sub-menu">
+                                    <li><a class="btn" (click)="about()">Nagode Culture</a></li>                                        
+                                    <li><a class="btn" (click)="visionValues()">Vision & Values</a></li>
+                                    <li><a class="btn" (click)="businessApproach()">Business Approach</a></li>
+                                    <li><a class="btn" (click)="nationalFootprint()">National Footprints</a></li>
+                                    <li><a class="btn" (click)="certificates()">Certificates</a></li>
+                                    <li><a class="btn" (click)="qualityAssurance()">Quality Assurance</a></li>
+                                    <li><a class="btn" (click)="recognitionAwards()">Recognition and Awards</a></li>
+                                    <li><a class="btn" (click)="responsibilities()">Cooperate Social Responsibilities</a></li>
+                                    <li><a class="btn" (click)="afriglobal()">Afriglobal group</a></li>
+                                </ul>                                
+                            </li>                                    
+                            <li>
+                                <a class="btn" (click)="products()">Products</a>
+                            </li>
+                            <li><a class="btn" (click)="businessModel()">Business Units and model</a>
+                                <ul class="sub-menu">
+                                    <li><a class="btn" (click)="businessUnits()">Business Units</a></li>                                        
+                                    <li><a class="btn" (click)="businessModel()">Business Model</a></li>
+                                </ul>                                
+                           </li>
+                            <li>
+                                <a class="btn" (click)="affiliates()">Affiliates</a>
+                                <ul class="sub-menu">
+                                    <li><a class="btn" (click)="affiliates()">Our Customers</a></li>
+                                    <li><a class="btn" (click)="suppliers()">Our Suppliers</a></li>
+                                </ul>
+                            </li>                                   
+                            <li>
+                                <a class="btn" (click)="careers()" >Careers</a>
+                           </li>   
+                           <li>
+                            <a class="btn" (click)="contacts()" >Contact</a>
+                            </li>                                
+                            <li>
+                                <a class="btn" (click)="blog()">News & Blog</a>
+                            </li>                                                                
+
+                       
+                        </ul>
+
+                    </div>
+                
+                    <!-- SITE Search -->
+                    <div id="search-toggle-block">
+                        <div id="search"> 
+                            <form role="search" id="searchform" method="get" class="radius-xl">
+                                <div class="input-group">
+                                    <input class="form-control" value="" name="q" type="search" placeholder="Type to search"/>
+                                    <span class="input-group-append"><button type="button" class="search-btn"><i class="fa fa-search"></i></button></span>
+                                </div>   
+                            </form>
+                        </div>
+                    </div>                                
+                    
+                </div>    
+            </div>
+            
+    </div>
+
+    
+    
+</header>
+
+<app-slider class={{style}}></app-slider>
+
+
+<!-- <app-section-header></app-section-header> -->
+
 <div class="page-wraper">
-     
-
-                	
-
   
   <!-- CONTENT START -->
 
   <!-- CONTENT END -->
+
     <router-outlet></router-outlet>
   <!-- FOOTER START -->
     <app-footer></app-footer>

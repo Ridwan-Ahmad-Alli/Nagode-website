@@ -1,11 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AffiliatesComponent } from './components/affiliates/affiliates.component';
-import { CareersComponent } from './components/careers/careers.component';
-import { ContactsComponent } from './components/contacts/contacts.component';
-import { HomeComponent } from './components/home/home.component';
-import { ProductsComponent } from './components/products/products.component';
-import { SuppliersComponent } from './components/suppliers/suppliers.component';
+// import { CareersComponent } from './components/careers/careers.component';
+// import { ContactsComponent } from './components/contacts/contacts.component';
+// import { SuppliersComponent } from './components/suppliers/suppliers.component';
 import { AfriglobalGroupComponent } from './who-we-are/components/afriglobal-group/afriglobal-group.component';
 import { BusinessApproachComponent } from './who-we-are/components/business-approach/business-approach.component';
 import { CertificatesComponent } from './who-we-are/components/certificates/certificates.component';
@@ -19,14 +16,17 @@ import { WhoWeAreComponent } from './who-we-are/who-we-are.component';
 
 const routes: Routes = [
   {path: '', redirectTo: 'home', pathMatch: 'full'},
-  {path: 'home', component: HomeComponent},
-  {path: 'affiliates', component: AffiliatesComponent},
-  {path: 'products', component: ProductsComponent},
+  {path: '', loadChildren: () => import('./home/home.module').then(m =>m.HomeModule)},
+  {path: '', loadChildren: () => import('./affiliates/affiliates.module').then(m =>m.AffiliatesModule)},
+  {path: '', loadChildren: () => import('./suppliers/suppliers.module').then(m =>m.SuppliersModule)},
+  {path: '', loadChildren: () => import('./product/product.module').then(m =>m.ProductModule)},
   {path: '', loadChildren: () => import('./blog/blog.module').then(m =>m.BlogModule)},
+  {path: '', loadChildren: () => import('./careers/careers.module').then(m =>m.CareersModule)},
+  {path: '', loadChildren: () => import('./contacts/contacts.module').then(m =>m.ContactsModule)},
   {path: '', loadChildren: () => import('./business/business.module').then(m =>m.BusinessModule)},
-  {path: 'careers', component: CareersComponent},
-  {path: 'contact', component: ContactsComponent},
-  {path: 'supliers', component: SuppliersComponent},
+  // {path: 'careers', component: CareersComponent},
+  // {path: 'contact', component: ContactsComponent},
+  // {path: 'supliers', component: SuppliersComponent},
   {path: 'who-we-are', component: WhoWeAreComponent, children: [
     {path: 'overview', component: OverviewComponent},
     {path: 'afriglobal-group', component: AfriglobalGroupComponent},
