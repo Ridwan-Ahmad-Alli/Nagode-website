@@ -5,8 +5,27 @@
     src: url(assets/fonts/GothamBook.ttf);
 }
 
+@font-face {
+    font-family: Gotham-Bold;
+    src: url(assets/fonts/Gotham-Bold.otf);
+}
+
+@font-face {
+    font-family: Gotham-Black;
+    src: url(assets/fonts/Gotham-Black.otf);
+}
+
+
+:root {
+    --font-family: 'GothamBook';
+    --font-family-bold: 'Gotham-Bold';
+    --font-family-black: 'Gotham-Black';
+    --major-color: rgb(242, 91, 0);
+}
+
 body{
     font-family: GothamBook;
+
     font-size: 18px;
 }
 

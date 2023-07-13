@@ -1,0 +1,47 @@
+.carousel-inner {
+    position: relative;
+}
+
+.slider-content {
+    position: absolute;
+    top: 35%;
+    left: 10%;
+    
+
+}
+
+.company-name, .slider-detail, .more-detail {
+    color: white;
+    width: min(90%, 500px);
+}
+
+.company-name {
+    font-family: var(--font-family);
+    color: var(--major-color);
+    font-size: 1.3rem;
+}
+
+.slider-detail {
+    font-size: 45px;
+    font-family: var(--font-family-bold);
+    line-height: normal;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.more-detail {
+    font-family: var(--font-family);
+    font-size: 1rem;
+    line-height: normal;
+}
+
+
+.custom-button {
+    margin-top: 1%;
+    background-color: rgb(242, 91, 0);
+    border-left: 50% solid rgb(242, 91, 0);
+    border-right: 50% solid rgb(242, 91, 0);
+    padding-left: 3%;
+    padding-right: 3%;
+    color: white;
+  }
