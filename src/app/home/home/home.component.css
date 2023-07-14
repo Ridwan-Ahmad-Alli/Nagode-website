@@ -2,6 +2,10 @@
     position: relative;
 }
 
+.hero {
+    height: 70vh;
+ }
+
 .slider-content {
     position: absolute;
     top: 35%;
@@ -22,7 +26,7 @@
 }
 
 .slider-detail {
-    font-size: 45px;
+    font-size: 30px;
     font-family: var(--font-family-bold);
     line-height: normal;
     margin-top: 0.5rem;
@@ -35,6 +39,21 @@
     line-height: normal;
 }
 
+@media(min-width: 450){
+    .company-name, .slider-detail, .more-detail {
+        color: white;
+        width: min(90%, 500px);
+    }
+    
+    .slider-detail {
+        font-size: 45px;
+        font-family: var(--font-family-bold);
+        line-height: normal;
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+    }
+}
+
 
 .custom-button {
     margin-top: 1%;
@@ -45,3 +64,31 @@
     padding-right: 3%;
     color: white;
   }
+
+
+  @media(min-width: 850px){
+    .hero {
+        height: 100vh;
+     }
+
+     .company-name {
+    font-family: var(--font-family);
+    color: var(--major-color);
+    font-size: 1.3rem;
+}
+
+.slider-detail {
+    font-size: 45px;
+    font-family: var(--font-family-bold);
+    line-height: normal;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.more-detail {
+    font-family: var(--font-family);
+    font-size: 1rem;
+    line-height: normal;
+}
+    
+}

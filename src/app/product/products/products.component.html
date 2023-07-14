@@ -204,7 +204,7 @@
                             <div class="search-bx">
                                 <form role="search" method="post">
                                     <div class="input-group">
-                                        <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Search for name or category">
+                                        <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Search for product or Category">
                                         <span class="input-group-btn">
                                             <button  type="submit" class="btn"><i class="fa fa-search"></i></button>
                                         </span>
@@ -222,34 +222,34 @@
                             <aside  class="side-bar">
                                 
                                    <!-- SEARCH -->
-                                   <div class="widget p-a20">
+                                   <!-- <div class="widget p-a20">
                                         <div class="search-bx">
                                             <form role="search" method="post">
                                                 <div class="input-group">
-                                                    <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Write your text">
+                                                    <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Search for product or Category">
                                                     <span class="input-group-btn">
                                                         <button  type="submit" class="btn"><i class="fa fa-search"></i></button>
                                                     </span>
                                                 </div>
                                             </form>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     
                                     
                                    <!-- CATEGORY -->   
                                    <div class="widget widget_services p-a20">
                                         <div class="text-left m-b30">
-                                            <h3 class="widget-title">Categories</h3>
+                                            <h3 class="widget-title">Segments</h3>
                                             
                                         </div>
                                         <ul>
-                                            <li><a class="btn" (click)="filter(cat1)" >OILFIELD & LUBE CHEMICALS</a><span class="badge"></span></li>
-                                            <li><a class="btn" (click)="filter(cat2)"> PAINT CHEMICALS</a><span class="badge"></span></li>
-                                            <li><a class="btn" (click)="filter(cat3)">ETHANOL</a><span class="badge"></span></li>
-                                            <li><a class="btn" (click)="filter(cat4)">FOOD CHEMICALS</a><span class="badge"></span></li>
-                                            <li><a class="btn" (click)="filter(cat8)">PU CHEMICALS</a><span class="badge"></span></li> 
-                                            <li><a class="btn" (click)="filter(cat9)">RIGID FOAM CHEMICALS</a><span class="badge"></span></li>            
-                                            <li><a class="btn" (click)="isSubcategory()"> PHCF</a><span class="badge"></span></li> 
+                                            <li><a class="btn" (click)="filter(cat1)" >ADHESIVE</a><span class="badge"></span></li>
+                                            <li><a class="btn" (click)="filter(cat2)"> AGROCHEMICALS</a><span class="badge"></span></li>
+                                            <li><a class="btn" (click)="filter(cat3)">ANIMAL FEED</a><span class="badge"></span></li>
+                                            <li><a class="btn" (click)="filter(cat4)">BAKERY</a><span class="badge"></span></li>
+                                            <li><a class="btn" (click)="filter(cat8)">BAVERAGES</a><span class="badge"></span></li> 
+                                            <li><a class="btn" (click)="filter(cat9)">CERAMICS</a><span class="badge"></span></li>            
+                                            <li><a class="btn" (click)="isSubcategory()"> CONFECTIONARY</a><span class="badge"></span></li> 
                                             <li *ngIf="subCat"><a class="sub" > 
                                               <ul class="sub-list">
                                                 <li><a><button (click)="filter(cat7)">COSMETICS</button></a></li>
