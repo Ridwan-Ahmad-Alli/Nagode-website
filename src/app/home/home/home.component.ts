@@ -16,6 +16,30 @@ export class HomeComponent implements OnInit {
     console.log(currentRoute)
   }
 
+  route(page:string){
+
+    if(page=='social')
+    {
+      this.router.navigateByUrl('who-we-are/cooperate-social-responsibilities')
+    }
+    if(page=='award'){
+      this.router.navigateByUrl('who-we-are/recognition-awards')
+    }
+    if(page=='certificate'){
+      this.router.navigateByUrl('who-we-are/certificates')
+    }
+    if(page=='contact'){
+      this.router.navigateByUrl('contact')
+    }
+    if(page=='about'){
+      this.router.navigateByUrl('who-we-are/overview')
+    }
+    if(page=='product'){
+      this.router.navigateByUrl('products')
+    }
+    
+  }
+
   
 
 }

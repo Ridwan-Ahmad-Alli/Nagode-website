@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ServerReequestService } from './services/server-reequest.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,7 @@ export class AppComponent {
   page:any = true
   style:any = "show"
 
-  constructor(private api: ServerReequestService, public router: Router ) {  }
+  constructor(private api: ServerReequestService, public router: Router, private _snackBar: MatSnackBar ) {  }
 
   ngOnInit(){
     this.page=false
@@ -289,6 +290,14 @@ getCartProducts(){
   console.log(this.cartProducts)
 }
 
+openSnackBar() {
+  this._snackBar.open('Order successfull!!!', 'dismiss', {
+    horizontalPosition: 'start',
+    verticalPosition: 'bottom',
+    duration: 3000
+  });
+}
+
 order(){
   for(let product of this.cartProducts){
     this.orderData.product = product.product_id
@@ -296,14 +305,16 @@ order(){
     this.orderData.measure = product.measure
     console.log(this.orderData)
     this.api.post("orders/create-order", this.orderData).subscribe(
-      res=>{console.log(res)},
+      res=>{console.log(res)
+          
+      },
       err=>console.log()
     )
     
   }
-  alert("Order successful")
+    this.openSnackBar()
     localStorage.removeItem("nagodeCart")
-    location.reload()
+    this.getCartProducts()
   
 }
 

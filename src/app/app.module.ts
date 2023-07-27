@@ -10,6 +10,8 @@ import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { ShearedModule } from './sheared/sheared.module';
+import { ToastrModule } from 'ngx-toastr';
+import { MaterialModule } from './material/material.module';
 
 @NgModule({
   declarations: [
@@ -22,7 +24,9 @@ import { ShearedModule } from './sheared/sheared.module';
     HttpClientModule,
     FormsModule,
     BrowserAnimationsModule,
-    ShearedModule
+    ShearedModule,
+    ToastrModule,
+    MaterialModule
     
   ],
   exports: [
