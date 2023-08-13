@@ -13,6 +13,7 @@ import { WhoWeAreComponent } from './who-we-are.component';
 import { RouterModule } from '@angular/router';
 import { AppRoutingModule } from '../app-routing.module';
 import { OverviewHeaderComponent } from './components/overview-header/overview-header.component';
+import { CoreValuesComponent } from './components/core-values/core-values.component';
 
 
 
@@ -28,7 +29,8 @@ import { OverviewHeaderComponent } from './components/overview-header/overview-h
     CooperateSocialResponsibitiesComponent,
     AfriglobalGroupComponent,
     WhoWeAreComponent,
-    OverviewHeaderComponent
+    OverviewHeaderComponent,
+    CoreValuesComponent
   ],
   imports: [
     CommonModule,
