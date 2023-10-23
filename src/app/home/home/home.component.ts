@@ -8,12 +8,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class HomeComponent implements OnInit {
 
+  dots:boolean=false;
   constructor(public router: Router, public activatedroute: ActivatedRoute) { }
 
   ngOnInit(): void {
     let currentRoute = this.router.url
     let url = this.activatedroute.snapshot.paramMap
     console.log(currentRoute)
+  }
+
+  viewFullDetails(){
+    this.dots = !this.dots;
   }
 
   route(page:string){
