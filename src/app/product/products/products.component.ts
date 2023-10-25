@@ -73,8 +73,9 @@ export class ProductsComponent implements OnInit {
 
   ngOnInit(): void {
     
-    this.getallProducts()
+    // this.getallProducts()
     this.getCartProducts()
+    this.getProducts()
   }
 
   keyDownFunction(event:any) {
