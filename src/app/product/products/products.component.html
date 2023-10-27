@@ -201,139 +201,74 @@
                         </div> -->
 
                         <div class="widget p-a20">
-                            <div class="search-bx">
-                                <form role="search" method="post" (keydown)="keyDownFunction($event)">
+                            <div class="search-bx search-section">
+                                <!-- <form role="search" method="post" (keydown)="keyDownFunction($event)">
                                     <div class="input-group">
                                         <input [(ngModel)]="search_item.search_term " name="filterData" type="text" class="form-control" placeholder="Search for product or Category">
                                         <span class="input-group-btn">
                                             <button  type="submit" class="btn" (click)="search()"><i class="fa fa-search"></i></button>
                                         </span>
                                     </div>
-                                </form>
+                                </form> -->
+
+                                <div class="row">
+                                  <div class="col-md-10">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <mat-form-field appearance="outline" class="example-full-width">
+                                          <mat-label>Select Category</mat-label>
+                                          <mat-select>
+                                              <ng-container *ngFor="let row of categories">
+                                                <mat-option value={{row}}><a class="btn" (click)="filter(row)" >{{row}}</a><span class="badge"></span></mat-option>
+                                              </ng-container>
+                                          </mat-select>
+                                        </mat-form-field>   
+                                      </div>
+                                      
+                                      <div class="col-md-6">
+                                        <form class="example-form">
+                                          <mat-form-field appearance="outline" class="example-full-width" (keydown)="keyDownFunction($event)">
+                                            <mat-label>Number</mat-label>
+                                            <div class="input-section">
+                                              <input type="text"
+                                                   placeholder="Pick one"
+                                                   aria-label="Number"
+                                                   matInput
+                                                   [formControl]="myControl"
+                                                   [matAutocomplete]="auto">
+                                                <span class="search-icon" (click)="search()">
+                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                                                  </svg>
+                                                </span>
+                                            </div>
+                                            <mat-autocomplete #auto="matAutocomplete">
+                                              <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                                                {{option}}
+                                              </mat-option>
+                                            </mat-autocomplete>
+                                          </mat-form-field>
+                                        </form>
+        
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                
+                                
+                                
+                                
                             </div>
                         </div>
                         <br>
 
                         <div class="row d-flex justify-content-center">
 
-                          <!-- SIDE BAR START -->
-                          <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 rightSidebar  m-b10">
-                            
-                            <aside  class="side-bar">
-                                
-                                   <!-- SEARCH -->
-                                   <!-- <div class="widget p-a20">
-                                        <div class="search-bx">
-                                            <form role="search" method="post">
-                                                <div class="input-group">
-                                                    <input [(ngModel)]="filterData" name="filterData" type="text" class="form-control" placeholder="Search for product or Category">
-                                                    <span class="input-group-btn">
-                                                        <button  type="submit" class="btn"><i class="fa fa-search"></i></button>
-                                                    </span>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div> -->
-                                    
-                                    
-                                   <!-- CATEGORY -->   
-                                   <div class="widget widget_services p-a20">
-                                        <div class="text-left m-b30 segment-title d-flex justify-content-between" (click)="toggleSegment()">
-                                            <h3 class="widget-title">Filter Segments</h3>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-compact-down" viewBox="0 0 16 16" *ngIf="segment">
-                                              <path fill-rule="evenodd" d="M1.553 6.776a.5.5 0 0 1 .67-.223L8 9.44l5.776-2.888a.5.5 0 1 1 .448.894l-6 3a.5.5 0 0 1-.448 0l-6-3a.5.5 0 0 1-.223-.67z"/>
-                                            </svg>
-
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-compact-up" viewBox="0 0 16 16" *ngIf="!segment">
-                                              <path fill-rule="evenodd" d="M7.776 5.553a.5.5 0 0 1 .448 0l6 3a.5.5 0 1 1-.448.894L8 6.56 2.224 9.447a.5.5 0 1 1-.448-.894l6-3z"/>
-                                            </svg>
-                                        </div>
-                                    
-                                            <ul class="segments" *ngIf="segment">
-                                              <li><a class="btn" (click)="filter('Adhesives')" >ADHESIVE</a><span class="badge"></span></li>
-                                              <li><a class="btn" (click)="filter('Agrochemicals')"> AGROCHEMICALS</a><span class="badge"></span></li>
-                                              <li><a class="btn" (click)="filter('Animal Feed')">ANIMAL FEED</a><span class="badge"></span></li>
-                                              <li><a class="btn" (click)="filter('Bakery')">BAKERY</a><span class="badge"></span></li>
-                                              <li><a class="btn" (click)="filter('Beverages')">BEVERAGES</a><span class="badge"></span></li> 
-                                              <li><a class="btn" (click)="filter('Ceramics')">CERAMICS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Confectionary')">CONFECTIONARY</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Construction')">CONSTRUCTION</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Corrugated Boxes')">ORRUGATED BOXES</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Dairy')">DAIRY</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Detergent')">DETERGENT</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Dry Cleaning')">DRY CLEANING</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Edible Oil Refining')">EDIBLE OIL REFINING</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Fisheries')">FISHERIES</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Flexible Foam')">FLEXIBLE FOAM</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Flexible Packaging')">fLEXIBLE PACAKAGING</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Flour Mills')">FLOUR MILLS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Food')">FOOD</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Footwear')">FOOTWAER</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Glass')">GLASS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Greases')">GREASES</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Hair Care')">HAIR CARE</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Home Care')">HOME CARE</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Ice Cream')">ICE CREAM</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Industrial Chemicals')">INDUSTRIAL CHEMICALS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Industrial Gas')">INDUSTRIAL</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Industrial Solvents')">INDUSTRIAL SOLVENTS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Ink')">INK</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Leather')">LEATHER</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Lubricants')">LUBRICANTS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Metal Working')">METAL WORKING</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Mining')">MINING</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Oilfield')">OILFIELD</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Paint Intermediates')">PAINT INTERMEDIATES</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Paints')">PAINTS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Paper')">PAPER</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Pharma')">PHARMA</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Pharma api')">PHARMA API</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Polymers')">POLYMERS</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Pharma api')">PHARMA API</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Rigid Foam')">RIGID FOAM</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Seasoning')">SEASONING</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Skin Care')">SKIN CARE</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Soap')">SOAP</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Sugar')">SUGAR</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Pharma Textiles')">PHARMA TEXTILES</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Tobacco')">TOBACCO</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Tomato Paste')">TOMOTO PASTE</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Water Treatment')">WATER TREATMENT</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Yoghurt')">YOUGHURT</a><span class="badge"></span></li>            
-
-                                              <li><a class="btn" (click)="isSubcategory()"> CONFECTIONARY</a><span class="badge"></span></li> 
-                                              <li *ngIf="subCat"><a class="sub" > 
-                                                <ul class="sub-list">
-                                                  <li><a><button (click)="filter(cat7)">COSMETICS</button></a></li>
-                                                  <li><a><button (click)="filter(cat5)">TRADE</button></a></li>
-                                                  <li><a><button (click)="filter(cat4)">FOOD</button></a></li>
-                                                  <li><a><button (click)="filter(cat3)">ETHANOL</button></a></li>
-                                                  <li><a><button (click)="filter(cat6)">CONSTRUCTION</button></a></li>
-                                                </ul>
-                                              </a><span class="badge"></span></li>                              
-                                          </ul>
-                                        
-                                    </div>                                               
-                                                                        
-                                                                           
-                              
-                               </aside>
-                               <!-- Social -->
-                               <div class="widget p-a20">
-                                <div class="widget_social_inks">
-                                    <ul class="social-icons social-square social-darkest social-md">
-                                      <li><a href="https://www.instagram.com/nagodeindustries/" target="_blank" class="fa fa-instagram"></a></li>
-                                      <li><a href="/" class="fa fa-facebook"></a></li>
-                                      <li><a href="https://twitter.com/home" target="_blank" class="fa fa-twitter"></a></li>
-                                      <li><a href="/" class="fa fa-linkedin"></a></li>
-                                    </ul>
-                                </div>
-                            </div>  
-    
-                        </div>
+                         
                         <!-- SIDE BAR END --> 
                         
-                            <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 m-b30">                       
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 m-b30">                       
                               
                               <div class="row spiner d-flex justify-content-center" *ngIf="!products">
                                 <mat-spinner color="warn"></mat-spinner>
@@ -341,7 +276,7 @@
 
                                 <div class="row products" *ngIf="products != empty">
                                     <!-- COLUMNS 1 -->
-                                    <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products">
+                                    <div class="col-lg-4 col-md-4 m-b30" *ngFor="let row of products">
                                         <div class="wt-box wt-product-box block-shadow  overflow-hide" *ngIf="start != 0">
                                             <div class="wt-thum-bx wt-img-overlay1 wt-img-effect zoom">
                                                 <img src="/assets/images/products/.png" alt="">
@@ -388,15 +323,23 @@
                                 
 
                                 <!-- pagination section start -->
-                                <!-- <div class="pagination d-flex justify-content-center">
+                                 <div class="pagination d-flex justify-content-center">
                                   <div class="pagination-button" (click)="getPreviousProducts(20)">
-                                    <fa-icon [icon]="faChevronLeft"></fa-icon>
+                                    <span>
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                                      </svg>
+                                    </span>
                                   </div>
                                   <div class="pagination-button" (click)="getNextProducts(20)">
-                                    <fa-icon [icon]="faChevronRight"></fa-icon>
+                                    <span>
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                      </svg>
+                                    </span>
                                   </div>
 
-                                </div> -->
+                                </div> 
                               <!-- pagination section end -->
                             
                             </div>

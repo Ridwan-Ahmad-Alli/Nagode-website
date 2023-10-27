@@ -8,6 +8,7 @@ import {map, startWith} from 'rxjs/operators';
 import {Observable} from 'rxjs';
 import { FormControl } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { __values } from 'tslib';
 
 
 @Component({
@@ -22,6 +23,7 @@ export class ProductsComponent implements OnInit {
   subCat: boolean = false;
   segment:boolean=true;
   products:any;
+  all_products:any;
   prods:any;
   start = 0;
   empty = [];
@@ -29,7 +31,7 @@ export class ProductsComponent implements OnInit {
  
 
   cartProducts:any;
-  search_item = {"search_term": ""}
+  search_item:any;
   
 
 
@@ -72,11 +74,22 @@ export class ProductsComponent implements OnInit {
       "measure": "",
     }
 
+    categories = ['Adhesives', 'Agrochemicals', 'Animal Feed', 'Bakery', 'Beverages', 
+                  'ceramics', 'Confectionary', 'Construction', 'Corrugated Boxes', 
+                  'Dairy', 'Detergent', 'Disinfectants', 'Edible Oil Refining', 
+                  'Fisheries', 'fisheries', 'Flexible Foam', 'Flexible Packaging', 
+                  'Flour Mills', 'Flour', 'Mills', 'Food', 'Footwear', 'glass', 'Glass',
+                   'Greases', 'Hair Care', 'Home Care', 'Ice Cream', 'Industrial Chemicals',
+                    'Industrial Gas', 'Industrial Solvents', 'Solvents', 'Ink', 'Leather', 
+                    'Lubricants', 'Metal', 'Mining', 'Oilfield', 'Paint Intermediates', 
+                    'Paints', 'Paper', 'Pharma', 'Pharma api', 'Polymers', 'Rigid Foam', 
+                    'Seasoning', 'Skin Care', 'Soap', 'Sugar']
+
 
   constructor(private api: ServerReequestService, private _snackBar: MatSnackBar) {  }
 
   myControl = new FormControl('');
-  options: string[] = ['One', 'Two', 'Three'];
+  options: string[] = [];
   filteredOptions!: Observable<string[]>;
 
   private _filter(value: string): string[] {
@@ -90,6 +103,10 @@ export class ProductsComponent implements OnInit {
     // this.getallProducts()
     this.getCartProducts()
     this.getProducts()
+    this.getallProducts()
+    
+
+    console.log(this.myControl)
 
     this.filteredOptions = this.myControl.valueChanges.pipe(
       startWith(''),
@@ -99,6 +116,7 @@ export class ProductsComponent implements OnInit {
   }
 
   keyDownFunction(event:any) {
+    console.log("click working")
     if (event.keyCode === 13) {
       this.search()
       // rest of your code
@@ -127,21 +145,31 @@ export class ProductsComponent implements OnInit {
       },
       err=>{console.log(err)}
     )
+    }
+
     
-  }
+    public populateSuggestions(data:any){
+      for (const product of data) {
+        console.log("pushing to options")
+        let name = product.products_name;
+        this.options.push(name)
+        
+      }
+    }
+    
 
   public getallProducts(){
     let range = {"start": this.start, "end": 20}
     this.api.get("products/all-products").subscribe(
       res=>{ this.prods= res;
-            this.products = this.prods;
-            console.log(this.products);
-            this.start = this.start + 20;
-            console.log(this.start)
-            this.spinner=false;
+            this.all_products = this.prods;
+            console.log(this.all_products);
+            this.populateSuggestions(this.all_products)
       },
       err=>{console.log(err)}
     )
+
+    
     
   }
 
@@ -197,7 +225,9 @@ export class ProductsComponent implements OnInit {
   // this code search through all products
   public search(){
     this.spinner=true;
-    console.log(this.search_item)
+    console.log(this.myControl.value)
+
+    this.search_item = {"search_term": this.myControl.value}
     this.api.post("products/product-search", this.search_item).subscribe(
       res=>{ this.prods= res;
             this.products = this.prods;

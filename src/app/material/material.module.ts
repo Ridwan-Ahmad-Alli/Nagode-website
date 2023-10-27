@@ -5,6 +5,8 @@ import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
+import {MatIconModule} from '@angular/material/icon';
 
 
 const Material = [
@@ -12,7 +14,9 @@ const Material = [
   MatSnackBarModule,
   MatAutocompleteModule,
   MatInputModule,
-  MatFormFieldModule
+  MatFormFieldModule,
+  MatSelectModule,
+  MatIconModule
 
 ]
 

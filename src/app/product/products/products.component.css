@@ -96,8 +96,30 @@
 
 
 /* segments section style */
-.side-bar, .products {
+/* .side-bar, .products {
     height: 100vh;
     overflow-y: scroll;
+} */
+
+
+.input-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
+.example-full-width {
+    width: 100%;
+}
+
+.section-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.products {
+    margin: 0 auto;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+}
