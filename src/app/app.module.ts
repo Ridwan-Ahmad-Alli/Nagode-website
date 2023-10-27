@@ -12,6 +12,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { ShearedModule } from './sheared/sheared.module';
 import { ToastrModule } from 'ngx-toastr';
 import { MaterialModule } from './material/material.module';
+import { ProductModule } from './product/product.module';
 
 @NgModule({
   declarations: [

@@ -239,7 +239,7 @@
                                    <!-- CATEGORY -->   
                                    <div class="widget widget_services p-a20">
                                         <div class="text-left m-b30 segment-title d-flex justify-content-between" (click)="toggleSegment()">
-                                            <h3 class="widget-title">Filter Category</h3>
+                                            <h3 class="widget-title">Filter Segments</h3>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-compact-down" viewBox="0 0 16 16" *ngIf="segment">
                                               <path fill-rule="evenodd" d="M1.553 6.776a.5.5 0 0 1 .67-.223L8 9.44l5.776-2.888a.5.5 0 1 1 .448.894l-6 3a.5.5 0 0 1-.448 0l-6-3a.5.5 0 0 1-.223-.67z"/>
                                             </svg>
@@ -258,14 +258,14 @@
                                               <li><a class="btn" (click)="filter('Ceramics')">CERAMICS</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Confectionary')">CONFECTIONARY</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Construction')">CONSTRUCTION</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Corrugated Boxes')">CORRUGATED BOXES</a><span class="badge"></span></li>            
+                                              <li><a class="btn" (click)="filter('Corrugated Boxes')">ORRUGATED BOXES</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Dairy')">DAIRY</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Detergent')">DETERGENT</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Dry Cleaning')">DRY CLEANING</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Edible Oil Refining')">EDIBLE OIL REFINING</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Fisheries')">FISHERIES</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Flexible Foam')">FLEXIBLE FOAM</a><span class="badge"></span></li>            
-                                              <li><a class="btn" (click)="filter('Flexible Packaging')">FLEXIBLE PACAKAGING</a><span class="badge"></span></li>            
+                                              <li><a class="btn" (click)="filter('Flexible Packaging')">fLEXIBLE PACAKAGING</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Flour Mills')">FLOUR MILLS</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Food')">FOOD</a><span class="badge"></span></li>            
                                               <li><a class="btn" (click)="filter('Footwear')">FOOTWAER</a><span class="badge"></span></li>            
@@ -335,13 +335,13 @@
                         
                             <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 m-b30">                       
                               
-                              <div class="row spiner d-flex justify-content-center" *ngIf="!products">
+                              <div class="row spiner d-flex justify-content-center" *ngIf="spinner">
                                 <mat-spinner color="warn"></mat-spinner>
                               </div>
 
                                 <div class="row products" *ngIf="products != empty">
                                     <!-- COLUMNS 1 -->
-                                    <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products |filter:filterData">
+                                    <div class="col-lg-6 col-md-6 m-b30" *ngFor="let row of products">
                                         <div class="wt-box wt-product-box block-shadow  overflow-hide" *ngIf="start != 0">
                                             <div class="wt-thum-bx wt-img-overlay1 wt-img-effect zoom">
                                                 <img src="/assets/images/products/.png" alt="">

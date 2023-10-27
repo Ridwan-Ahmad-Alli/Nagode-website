@@ -4,6 +4,10 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import { ThisReceiver } from '@angular/compiler';
+import {map, startWith} from 'rxjs/operators';
+import {Observable} from 'rxjs';
+import { FormControl } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
@@ -71,11 +75,27 @@ export class ProductsComponent implements OnInit {
 
   constructor(private api: ServerReequestService, private _snackBar: MatSnackBar) {  }
 
+  myControl = new FormControl('');
+  options: string[] = ['One', 'Two', 'Three'];
+  filteredOptions!: Observable<string[]>;
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return this.options.filter(option => option.toLowerCase().includes(filterValue));
+  }
+
   ngOnInit(): void {
     
     // this.getallProducts()
     this.getCartProducts()
     this.getProducts()
+
+    this.filteredOptions = this.myControl.valueChanges.pipe(
+      startWith(''),
+      map(value => this._filter(value || '')),
+    );
+    
   }
 
   keyDownFunction(event:any) {
