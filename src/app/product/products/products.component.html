@@ -211,7 +211,7 @@
                                     </div>
                                 </form> -->
 
-                                <div class="row">
+                                <div class="row" *ngIf="products">
                                   <div class="col-md-10">
                                     <div class="row">
                                       <div class="col-md-6">
@@ -271,7 +271,9 @@
                             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 m-b30">                       
                               
                               <div class="row spiner d-flex justify-content-center" *ngIf="!products">
-                                <mat-spinner color="warn"></mat-spinner>
+                                <div class="spinner-border" style="width: 4rem; height: 4rem;" role="status">
+                                  <span class="visually-hidden">Loading...</span>
+                                </div>
                               </div>
 
                                 <div class="row products" *ngIf="products != empty">
@@ -323,7 +325,7 @@
                                 
 
                                 <!-- pagination section start -->
-                                 <div class="pagination d-flex justify-content-center">
+                                 <div class="pagination d-flex justify-content-center" *ngIf="products">
                                   <div class="pagination-button" (click)="getPreviousProducts(20)">
                                     <span>
                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
