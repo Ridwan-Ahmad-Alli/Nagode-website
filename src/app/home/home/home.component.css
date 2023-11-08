@@ -16,7 +16,7 @@
 
 .company-name, .slider-detail, .more-detail {
     color: white;
-    width: min(90%, 500px);
+    width: min(90%, 600px);
 }
 
 .company-name {
@@ -29,6 +29,7 @@
     font-size: 30px;
     font-family: var(--font-family-bold);
     line-height: normal;
+    letter-spacing: 3px;
     margin-top: 0.5rem;
     margin-bottom: 1rem;
 }
@@ -55,7 +56,7 @@
 @media(min-width: 450){
     .company-name, .slider-detail, .more-detail {
         color: white;
-        width: min(90%, 500px);
+        /* width: min(90%, 800px); */
     }
     
     .slider-detail {

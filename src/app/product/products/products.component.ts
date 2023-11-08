@@ -22,12 +22,12 @@ export class ProductsComponent implements OnInit {
   faChevronLeft = faChevronLeft;
   subCat: boolean = false;
   segment:boolean=true;
-  products:any;
+  products:any = 0;
   all_products:any;
   prods:any;
   start = 0;
   empty = [];
-  spinner:boolean=true;
+  spinner:boolean=false;
  
 
   cartProducts:any;
@@ -99,10 +99,9 @@ export class ProductsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    
-    // this.getallProducts()
+
     this.getCartProducts()
-    this.getProducts()
+    // this.getProducts()
     this.getallProducts()
     
 

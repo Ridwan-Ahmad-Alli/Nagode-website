@@ -77,6 +77,27 @@
     width: 52vh;
 } */
 
+.filter {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.default-product {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail {
+    font-size: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
 .btn:hover {
     /* width: 25vw; */
     background-color: rgba(233, 77, 10, 0.3);
