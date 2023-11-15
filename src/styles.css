@@ -30,10 +30,9 @@ p {
 }
 
 body{
-    font-family: GothamBook;
-
-    font-size: 18px;
+    font-family: var(--font-family);
+    font-size: 16px;
 }
 
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;}
