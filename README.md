@@ -1,27 +1,33 @@
-# NagodeWebsite
+# Nagode Industries Website
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.8.
+The corporate website for **Nagode Industries Ltd**, a subsidiary of Afriglobal Group and a B2B supplier of chemicals and industrial raw materials across West Africa.
 
-## Development server
+Live site: https://www.nagode.com/
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## About the project
 
-## Code scaffolding
+The website presents Nagode's business to clients and partners, with sections for the company profile, products, business units and impact, affiliates, careers, news and contact details.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+I built and maintained this website as Network and Software Administrator at Nagode Industries Ltd (July 2022 – August 2024). It is published here with Afriglobal Group's permission.
 
-## Build
+## Tech stack
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- **Framework:** Angular
+- **Language:** TypeScript, HTML, CSS
+- **Testing:** Karma
 
-## Running unit tests
+## Running locally
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Requires [Node.js](https://nodejs.org/) and the [Angular CLI](https://angular.dev/tools/cli).
 
-## Running end-to-end tests
+```bash
+npm install
+ng serve
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Then open http://localhost:4200/ in your browser.
 
-## Further help
+## Author
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+**Ridwan-Ahmad Opeyemi Alli**
+GitHub: [@Ridwan-Ahmad-Alli](https://github.com/Ridwan-Ahmad-Alli)
